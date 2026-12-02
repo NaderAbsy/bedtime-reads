@@ -9,7 +9,7 @@
   "name": "Big Think",
   "fails": 0,
   "last_ok": "2026-12-02",
-  "newest": "2026-12-01"
+  "newest": "2026-12-02"
  },
  "https://bmjmedicine.bmj.com/rss/current.xml": {
   "name": "BMJ Medicine",
@@ -87,7 +87,7 @@
   "name": "Mongabay",
   "fails": 0,
   "last_ok": "2026-12-02",
-  "newest": "2026-12-01"
+  "newest": "2026-12-02"
  },
  "https://phys.org/rss-feed/physics-news/": {
   "name": "Phys.org",
@@ -201,7 +201,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-02",
-  "newest": "2026-11-30"
+  "newest": "2026-12-02"
  },
  "https://www.theguardian.com/science/rss": {
   "name": "The Guardian",
@@ -219,7 +219,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-02",
-  "newest": "2026-12-01"
+  "newest": "2026-12-02"
  },
  "https://www.theguardian.com/sport/tennis/rss": {
   "name": "The Guardian",
@@ -243,7 +243,7 @@
   "name": "The Transmitter",
   "fails": 0,
   "last_ok": "2026-12-02",
-  "newest": "2026-12-01"
+  "newest": "2026-12-02"
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
