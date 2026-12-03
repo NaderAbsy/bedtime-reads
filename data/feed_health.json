@@ -3,7 +3,7 @@
   "name": "Aeon",
   "fails": 0,
   "last_ok": "2026-12-03",
-  "newest": "2026-12-01"
+  "newest": "2026-12-03"
  },
  "https://bigthink.com/feed/": {
   "name": "Big Think",
@@ -93,13 +93,13 @@
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-03",
-  "newest": "2026-12-02"
+  "newest": "2026-12-03"
  },
  "https://phys.org/rss-feed/space-news/": {
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-03",
-  "newest": "2026-12-02"
+  "newest": "2026-12-03"
  },
  "https://physicsworld.com/feed/": {
   "name": "Physics World",
@@ -153,7 +153,7 @@
   "name": "Nature Medicine",
   "fails": 0,
   "last_ok": "2026-12-03",
-  "newest": "2026-12-02"
+  "newest": "2026-12-03"
  },
  "https://www.quantamagazine.org/feed/": {
   "name": "Quanta Magazine",
@@ -249,7 +249,7 @@
   "name": "Ubitennis",
   "fails": 0,
   "last_ok": "2026-12-03",
-  "newest": "2026-12-01"
+  "newest": "2026-12-03"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
