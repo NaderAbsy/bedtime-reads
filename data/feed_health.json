@@ -139,10 +139,9 @@
  },
  "https://www.nasa.gov/feeds/iotd-feed/": {
   "name": "NASA",
-  "fails": 1,
-  "last_ok": "2026-12-05",
-  "newest": "2026-12-04",
-  "last_error": "HTTPError: HTTP Error 429: Too Many Requests"
+  "fails": 0,
+  "last_ok": "2026-12-06",
+  "newest": "2026-12-04"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
@@ -184,7 +183,7 @@
   "name": "Sensible Medicine",
   "fails": 0,
   "last_ok": "2026-12-06",
-  "newest": "2026-12-05"
+  "newest": "2026-12-06"
  },
  "https://www.skysports.com/rss/12110": {
   "name": "Sky Sports",
