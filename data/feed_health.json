@@ -21,7 +21,7 @@
   "name": "APS Physics",
   "fails": 0,
   "last_ok": "2026-12-08",
-  "newest": "2026-12-07"
+  "newest": "2026-12-08"
  },
  "https://feeds.arstechnica.com/arstechnica/science": {
   "name": "Ars Technica",
@@ -33,7 +33,7 @@
   "name": "Ars Technica",
   "fails": 0,
   "last_ok": "2026-12-08",
-  "newest": "2026-12-03"
+  "newest": "2026-12-08"
  },
  "https://feeds.bbci.co.uk/news/health/rss.xml": {
   "name": "BBC",
@@ -111,7 +111,7 @@
   "name": "Retraction Watch",
   "fails": 0,
   "last_ok": "2026-12-08",
-  "newest": "2026-12-07"
+  "newest": "2026-12-08"
  },
  "https://sciencebasedmedicine.org/feed/": {
   "name": "Science-Based Medicine",
@@ -171,7 +171,7 @@
   "name": "In the Pipeline (Derek Lowe)",
   "fails": 0,
   "last_ok": "2026-12-08",
-  "newest": "2026-12-07"
+  "newest": "2026-12-08"
  },
  "https://www.science.org/rss/news_current.xml": {
   "name": "Science",
