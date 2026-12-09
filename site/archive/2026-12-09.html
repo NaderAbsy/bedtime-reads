@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bedtime Reads</title>
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14110e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bedtime">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+  /* One calm reading column on phone and iPad; on wide screens the column gets a sticky sidebar
+     with the sections, Continue reading and Saved for later. */
+  :root {
+    --size: 20px;
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, system-ui, "Helvetica Neue", sans-serif;
+    /* Night (default): warm, low-contrast, no pure white anywhere. */
+    --bg: #14110e; --bg-raised: #1c1814; --ink: #e6dac6; --ink-soft: #a89a85;
+    --ink-faint: #74685a; --rule: #2e2721; --accent: #d9a35f; --visited: #8a7d6b;
+    --img-filter: brightness(.82) saturate(.85);
+    --moon-lit: #eadbbd; --moon-dark: #2a241e;
+    color-scheme: dark;
+  }
+  /* Paper: sepia for reading with a lamp on. Chosen with the in-page button only. */
+  :root[data-mood="paper"] {
+    color-scheme: light;
+    --bg: #f3ead8; --bg-raised: #ece1cb; --ink: #3a2f24; --ink-soft: #6b5c4b;
+    --ink-faint: #94846f; --rule: #dccfb6; --accent: #9a5b1e; --visited: #8f8070;
+    --img-filter: none;
+    --moon-lit: #fffaf0; --moon-dark: #4a3d30;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: var(--size)/1.6 var(--serif);
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    transition: background .3s, color .3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-inline: 28px; }
+
+  /* Header */
+  header { padding: 40px 0 8px; }
+  .banner {
+    font: 500 15px/1.4 var(--sans); color: var(--ink-soft); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; margin: 0 0 24px;
+  }
+  .banner a { color: var(--accent); font-weight: 600; }
+  .banner.stale { border-color: color-mix(in srgb, var(--accent) 60%, var(--rule)); color: var(--ink); }
+  .new-tag {
+    font: 700 10px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--bg);
+    background: var(--accent); border-radius: 4px; padding: 3px 6px;
+  }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .date { font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: 2.1em; line-height: 1.1; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  .greeting { color: var(--ink-soft); margin: 8px 0 0; font-style: italic; }
+  .controls { display: flex; gap: 8px; flex-shrink: 0; padding-top: 2px; }
+  .controls button {
+    font: 600 15px/1 var(--sans); color: var(--ink-soft); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 22px; min-width: 44px; height: 44px; padding: 0 14px; cursor: pointer;
+  }
+  .controls button:active { transform: scale(.96); }
+  .jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 0; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+  .jump a {
+    font: 500 15px/1 var(--sans); color: var(--ink-soft); padding: 11px 16px;
+    border: 1px solid var(--rule); border-radius: 22px;
+  }
+
+  /* Continue reading / Saved for later */
+  .shelf { padding-top: 30px; display: grid; gap: 26px; }
+  .shelf h2 { margin: 0 0 4px; }
+  .shelf ul { list-style: none; margin: 0; padding: 0; }
+  .shelf li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .shelf li:last-child { border-bottom: 0; }
+  .shelf .row { flex: 1; min-width: 0; }
+  .shelf .row a { display: block; font-weight: 600; line-height: 1.3; }
+  .shelf .row a:visited { color: var(--visited); }
+  .shelf .row span { font: 500 13px/1.4 var(--sans); color: var(--ink-faint); }
+
+  /* Saved button + Saved reads panel */
+  .controls .saved-open { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; }
+  .saved-open .count {
+    min-width: 22px; height: 22px; border-radius: 11px; padding: 0 6px; display: inline-grid; place-items: center;
+    font: 700 12px/1 var(--sans); background: var(--rule); color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  }
+  .saved-open.has-items { color: var(--accent); border-color: var(--accent); }
+  .saved-open.has-items .count { background: var(--accent); color: var(--bg); }
+  .sheet {
+    margin: 0 0 0 auto; width: min(460px, 100%); height: 100%; max-height: 100%; max-width: 100%;
+    padding: 0; border: 0; border-left: 1px solid var(--rule); background: var(--bg); color: var(--ink);
+  }
+  .sheet[open] { animation: panel-in .22s ease-out; }
+  .sheet::backdrop { background: rgba(10, 8, 6, .55); }
+  @keyframes panel-in { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  html.panel-open { overflow: hidden; }
+  .panel { padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 32px); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .panel-head h2 { margin: 0; font-size: 1.3em; font-weight: 600; }
+  #saved-total { font: 600 15px/1 var(--sans); color: var(--ink-faint); margin-left: 6px; }
+  .panel-close {
+    width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--rule); background: var(--bg-raised);
+    color: var(--ink-soft); font: 600 16px/1 var(--sans); cursor: pointer; flex-shrink: 0;
+  }
+  .panel-note { font: 500 13px/1.4 var(--sans); color: var(--ink-faint); margin: 6px 0 10px; }
+  .saved-items { list-style: none; margin: 0; padding: 0; }
+  .saved-item { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
+  .saved-item:last-child { border-bottom: 0; }
+  .saved-item img { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; flex-shrink: 0; filter: var(--img-filter); background: var(--bg-raised); }
+  .saved-item .row { flex: 1; min-width: 0; }
+  .saved-item .row a { display: block; font-weight: 600; line-height: 1.3; font-size: .98em; }
+  .saved-item .row a:visited { color: var(--visited); }
+  .saved-item .meta-line { display: block; font: 500 13px/1.4 var(--sans); color: var(--ink-faint); margin-top: 4px; }
+  .saved-item p { margin: 6px 0 0; font-size: .82em; line-height: 1.5; color: var(--ink-soft);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .saved-item .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .saved-item .read {
+    font: 600 13px/1 var(--sans); color: var(--bg); background: var(--accent); border-radius: 18px;
+    padding: 10px 16px; display: inline-flex; align-items: center; min-height: 36px;
+  }
+  .saved-empty { text-align: center; padding: 48px 12px; color: var(--ink-soft); }
+  .saved-empty .big { font-size: 1.15em; color: var(--ink); font-style: italic; margin: 0 0 8px; }
+  .saved-empty p { margin: 0 auto; max-width: 30ch; }
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+    font: 500 15px/1.3 var(--sans); color: var(--ink); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 26px; padding: 8px 8px 8px 18px; box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  }
+  .toast button {
+    font: 600 14px/1 var(--sans); color: var(--accent); background: transparent; border: 1px solid var(--accent);
+    border-radius: 18px; padding: 9px 14px; cursor: pointer; white-space: nowrap;
+  }
+  dialog .toast { position: sticky; left: auto; transform: none; width: fit-content; margin: 18px auto 0; }
+
+  /* Section heading with its Hide button */
+  .section-head { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+  .section-head .section-title { flex: 1; margin: 0; }
+  .hide-sec {
+    font: 600 12px/1 var(--sans); color: var(--ink-faint); background: transparent; border: 0;
+    padding: 8px 6px; min-height: 32px; cursor: pointer; border-radius: 6px;
+  }
+  .hide-sec:hover { color: var(--ink-soft); }
+  .jump .arrange-open {
+    font: 600 15px/1 var(--sans); color: var(--accent); background: transparent; cursor: pointer;
+    padding: 11px 16px; border: 1px dashed var(--rule); border-radius: 22px; flex-shrink: 0;
+  }
+
+  /* Arrange panel */
+  .arrange-list { list-style: none; margin: 0; padding: 0; }
+  .arrange-list li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .arrange-list label { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; font-weight: 600; }
+  .arrange-list li.off label span { color: var(--ink-faint); font-weight: 500; text-decoration: line-through; }
+  .arrange-list input { width: 22px; height: 22px; accent-color: var(--accent); flex-shrink: 0; }
+  .arrange-list .move {
+    width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--rule); background: var(--bg-raised);
+    color: var(--ink-soft); font: 600 16px/1 var(--sans); cursor: pointer;
+  }
+  .arrange-list .move:disabled { opacity: .3; cursor: default; }
+  .reset {
+    margin-top: 18px; font: 600 14px/1 var(--sans); color: var(--ink-soft); background: transparent;
+    border: 1px solid var(--rule); border-radius: 18px; padding: 11px 16px; cursor: pointer;
+  }
+
+  /* Tonight's sky */
+  .sky-grid { display: grid; gap: 12px; padding-top: 14px; }
+  .sky-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sky-items > .sky-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sky-moon, .sky-item { background: var(--bg-raised); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+  .sky-moon { display: flex; align-items: center; gap: 18px; }
+  .sky-weather { background: var(--bg-raised); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
+  .sky-weather strong { display: block; font-size: 1.12em; line-height: 1.3; }
+  .sky-weather > span { display: block; font: 500 14px/1.45 var(--sans); color: var(--ink-soft); margin-top: 2px; }
+  .sky-weather.rating-good { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+  .sky-weather.rating-poor strong { color: var(--ink-soft); }
+  .cloud-row { display: flex; gap: 6px; margin-top: 12px; }
+  @media (max-width: 560px) { .cloud-chip { font-size: 11px; padding: 6px 2px; } .cloud-chip span { display: none; } }
+  .cloud-chip {
+    flex: 1 1 0; min-width: 0; font: 500 12px/1.3 var(--sans); color: var(--ink-faint); text-align: center;
+    padding: 7px 4px; border-radius: 8px; border: 1px solid var(--rule);
+    background: linear-gradient(to top, color-mix(in srgb, var(--ink-faint) 32%, transparent) calc(var(--c) * 1%), transparent 0);
+  }
+  .cloud-chip b { display: block; color: var(--ink-soft); font-weight: 600; }
+
+
+  .moon { width: 64px; height: 64px; flex-shrink: 0; }
+  .moon-dark { fill: var(--moon-dark); }
+  .moon-lit { fill: var(--moon-lit); }
+  .sky-label { font: 600 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .sky-moon strong { display: block; font-size: 1.12em; line-height: 1.3; }
+  .sky-moon span { font: 500 14px/1.45 var(--sans); color: var(--ink-soft); }
+  .sky-item p, .sky-item li { font-size: .86em; line-height: 1.5; color: var(--ink-soft); margin: 0; }
+  .sky-item strong { color: var(--ink); }
+  .sky-item ul { margin: 0; padding-left: 18px; }
+  .sky-item li + li { margin-top: 6px; }
+  .sky-item p.sky-note { font: 500 13px/1.4 var(--sans); color: var(--ink-faint); margin-top: 8px; }
+  .sky-foot { font: 500 13px/1.4 var(--sans); color: var(--ink-faint); margin: 10px 0 0; }
+
+  /* Pull to refresh (home-screen app only; Safari has its own) */
+  .ptr {
+    position: fixed; z-index: 30; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px);
+    transform: translate(-50%, 0); pointer-events: none;
+    font: 600 14px/1 var(--sans); color: var(--ink-soft); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 20px; padding: 10px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  }
+  .ptr.ready { color: var(--accent); border-color: var(--accent); }
+
+  /* Welcome card for new readers, and the Share button */
+  .welcome {
+    margin-top: 28px; padding: 18px 20px; background: var(--bg-raised);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--rule)); border-radius: 14px;
+  }
+  .welcome h2 { margin: 0 0 6px; font-size: 1.2em; font-weight: 600; text-wrap: balance; }
+  .welcome p { margin: 0 0 10px; color: var(--ink-soft); font-size: .92em; }
+  .welcome ul { margin: 0 0 14px; padding-left: 20px; color: var(--ink-soft); font-size: .88em; line-height: 1.55; }
+  .welcome li + li { margin-top: 4px; }
+  .welcome strong { color: var(--ink); }
+  .welcome-ok {
+    font: 600 14px/1 var(--sans); color: var(--bg); background: var(--accent); border: 0;
+    border-radius: 18px; padding: 11px 18px; cursor: pointer;
+  }
+  .link-btn { font: inherit; color: var(--ink-soft); background: none; border: 0; padding: 6px; text-decoration: underline; cursor: pointer; }
+  .story-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .share {
+    position: relative; z-index: 1; cursor: pointer;
+    font: 600 13px/1 var(--sans); color: var(--ink-faint); background: transparent;
+    border: 1px solid var(--rule); border-radius: 18px; padding: 9px 14px; min-height: 36px;
+  }
+
+  /* Picture of the day */
+  .potd { margin: 30px 0 10px; }
+  .potd img {
+    display: block; width: 100%; max-height: 62vh; object-fit: cover; border-radius: 14px;
+    background: var(--bg-raised); filter: var(--img-filter);
+  }
+  .potd-text { padding: 18px 2px 0; }
+  .eyebrow { font: 600 12px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+  .potd h2 { font-size: 1.35em; line-height: 1.25; margin: 8px 0 6px; font-weight: 600; text-wrap: balance; }
+  .potd p { margin: 0; color: var(--ink-soft); font-size: .92em; }
+
+  /* Sections */
+  .section { padding-top: 34px; scroll-margin-top: 12px; }
+  .section-title {
+    font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    margin: 0 0 6px; display: flex; align-items: center; gap: 14px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  /* A story: the title link stretches over the whole card; the Save button sits above it. */
+  .story { position: relative; display: flex; gap: 20px; padding: 22px 0; align-items: flex-start; border-bottom: 1px solid var(--rule); }
+  .story:last-child { border-bottom: 0; }
+  .story .thumb { flex: 0 0 150px; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 10px; overflow: hidden; background: var(--bg-raised); }
+  .story .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: var(--img-filter); }
+  .story .text { flex: 1; min-width: 0; }
+  .story h3 { font-size: 1.12em; line-height: 1.3; font-weight: 600; margin: 6px 0 6px; text-wrap: balance; }
+  .story h3 a::after { content: ""; position: absolute; inset: 0; }
+  .story h3 a:visited { color: var(--visited); }
+  .story p { margin: 0; color: var(--ink-soft); font-size: .88em; line-height: 1.55; }
+
+  .story.lead { flex-direction: column; gap: 14px; }
+  .story.lead .thumb { flex: none; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; }
+  .story.lead h3 { font-size: 1.32em; }
+
+  .meta { font: 500 13px/1.3 var(--sans); color: var(--ink-faint); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .meta .source { color: var(--ink-soft); font-weight: 600; }
+  .meta time:not(:empty)::before, .meta .mins::before { content: "·"; margin-right: 10px; }
+  .badge {
+    font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; opacity: .85;
+  }
+
+  .save, .done {
+    position: relative; z-index: 1; cursor: pointer;
+    font: 600 13px/1 var(--sans); color: var(--ink-faint); background: transparent;
+    border: 1px solid var(--rule); border-radius: 18px; padding: 9px 14px; min-height: 36px;
+  }
+  .save { margin-top: 0; }
+  .save[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .done { flex-shrink: 0; }
+
+  /* Tonight's picks */
+  /* First pick is a wide feature card; the other two sit side by side beneath it. */
+  .pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 14px; }
+  .story.pick {
+    flex-direction: column; gap: 0; padding: 0; border: 1px solid var(--rule); border-radius: 14px;
+    background: var(--bg-raised); overflow: hidden;
+  }
+  .story.pick:last-child { border-bottom: 1px solid var(--rule); }
+  .story.pick .thumb { flex: none; width: 100%; aspect-ratio: 3 / 2; border-radius: 0; }
+  .story.pick .text { padding: 14px 16px 16px; }
+  .story.pick h3 { font-size: 1.02em; }
+  .story.pick p { font-size: .82em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .story.pick:first-child { grid-column: 1 / -1; flex-direction: row; }
+  .story.pick:first-child .thumb { flex: 0 0 46%; aspect-ratio: auto; align-self: stretch; min-height: 220px; }
+  .story.pick:first-child .text { padding: 20px 22px 20px; }
+  .story.pick:first-child h3 { font-size: 1.3em; }
+  .pick-label { font: 600 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+
+  footer { padding: 46px 0 70px; text-align: center; color: var(--ink-faint); font-size: .8em; display: grid; gap: 14px; justify-items: center; }
+  footer p { margin: 0; }
+  footer .goodnight { font-style: italic; font-size: 1.25em; color: var(--ink-soft); }
+  footer .small { font: 13px/1.6 var(--sans); }
+  .previous { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font: 500 14px/1 var(--sans); }
+  .previous .nights-label { width: 100%; color: var(--ink-faint); margin-bottom: 4px; }
+  .previous a, .previous .current { color: var(--ink-soft); padding: 10px 14px; border: 1px solid var(--rule); border-radius: 20px; }
+  .previous .current { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .pick-grid { grid-template-columns: 1fr; }
+    .story.pick, .story.pick:first-child { flex-direction: column; }
+    .story.pick:first-child .thumb { flex: none; width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 16px; }
+    h1 { font-size: 1.7em; }
+    /* Phone: buttons under the title, sections as one swipeable row. */
+    .top { flex-direction: column; gap: 14px; }
+    .controls button { height: 40px; min-width: 40px; }
+    .panel { padding-inline: 16px; }
+    .sky-items { grid-template-columns: 1fr; }
+    .jump .arrange-open { padding: 11px 14px; }
+    .sheet { border-left: 0; }
+    .jump {
+      flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .jump::-webkit-scrollbar { display: none; }
+    .jump a { flex-shrink: 0; white-space: nowrap; }
+    .story .thumb { flex-basis: 96px; }
+    .story { gap: 14px; }
+  }
+  /* Desktop and large iPads in landscape */
+  @media (min-width: 1100px) {
+    .wrap { max-width: 1220px; padding-inline: 40px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; }
+    main { grid-column: 1; grid-row: 1; min-width: 0; }
+    .side {
+      grid-column: 2; grid-row: 1; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px);
+      max-height: calc(100vh - 48px); overflow-y: auto; padding: 30px 4px 24px 0;
+    }
+    .jump { flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding: 0; border: 0; }
+    .jump::before {
+      content: "Sections"; font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); padding: 0 12px 12px;
+    }
+    .jump a { border: 0; border-radius: 8px; padding: 10px 12px; }
+    .jump a:hover { background: var(--bg-raised); color: var(--ink); }
+    .jump .arrange-open { text-align: left; border-radius: 8px; padding: 10px 12px; margin-top: 6px; }
+    .shelf { padding-top: 30px; margin-top: 22px; border-top: 1px solid var(--rule); }
+    .shelf .row a { font-size: .86em; }
+    .shelf li { gap: 10px; padding: 10px 0; }
+    .done { padding: 7px 11px; min-height: 30px; }
+    header { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sheet[open] { animation: none; }
+    body { transition: none; }
+  }
+</style>
+<script>
+  // Apply saved preferences before paint, so there is no bright flash at night.
+  try {
+    if (localStorage.getItem("br-theme") === "paper") document.documentElement.dataset.mood = "paper";
+    var s = localStorage.getItem("br-size"); if (s) document.documentElement.style.setProperty("--size", s + "px");
+  } catch (e) {}
+</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="banner">This is the edition from Wednesday 9 December. <a href="../">Go to tonight’s →</a></p>
+      <p class="banner stale" id="stale" role="status" hidden></p>
+      <div class="top">
+        <div>
+          <p class="date">Wednesday 9 December</p>
+          <h1>Bedtime Reads</h1>
+          <p class="greeting" id="greeting">A few good things to read before sleep.</p>
+        </div>
+        <div class="controls">
+          <button id="saved-open" class="saved-open" type="button" aria-haspopup="dialog">Saved <span class="count" id="saved-count">0</span></button>
+          <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+          <button id="bigger" type="button" aria-label="Bigger text">A+</button>
+          <button id="theme" type="button" aria-label="Switch between night and paper colours">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+    <aside class="side">
+      <nav class="jump" aria-label="Sections"><a href="#tonights-sky" data-sec="tonights-sky">Tonight’s sky</a><a href="#tonights-picks" data-sec="tonights-picks">Tonight’s picks</a><a href="#space-stars" data-sec="space-stars">Space &amp; Stars</a><a href="#medicine" data-sec="medicine">Medicine</a><a href="#from-the-journals" data-sec="from-the-journals">From the Journals</a><a href="#physics" data-sec="physics">Physics</a><a href="#technology" data-sec="technology">Technology</a><a href="#long-read" data-sec="long-read">Long Read</a><a href="#across-the-sciences" data-sec="across-the-sciences">Across the Sciences</a><a href="#nature" data-sec="nature">Nature</a><a href="#tennis" data-sec="tennis">Tennis</a><button type="button" class="arrange-open" id="arrange-open" aria-haspopup="dialog">Arrange</button></nav>
+      <section class="shelf" id="shelf" hidden>
+        <div id="continue-block" hidden>
+          <h2 class="section-title">Continue reading</h2>
+          <ul id="continue-list"></ul>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="welcome" id="welcome" hidden aria-labelledby="welcome-title">
+        <h2 id="welcome-title">Welcome to Bedtime Reads</h2>
+        <p>A short, fresh selection of science, medicine, space, nature and tennis, ready by early evening every day.</p>
+        <ul>
+          <li><strong>Save for later</strong> keeps a story under <strong>Saved</strong> at the top until you tap Done.</li>
+          <li><strong>Share</strong> sends a story to someone else.</li>
+          <li><strong>Hide</strong> a section you don’t want, or tap <strong>Arrange</strong> to reorder them.</li>
+          <li>On an iPhone or iPad, tap Share in Safari, then <strong>Add to Home Screen</strong>. Pull down to refresh.</li>
+          <li>Stories you’ve opened turn grey, so you can see what you’ve read.</li>
+          <li>Whatever you save, open or change stays on this device only; everyone else keeps their own.</li>
+        </ul>
+        <button type="button" class="welcome-ok" id="welcome-ok">Got it</button>
+      </section>
+      
+    <section class="potd">
+      <a href="https://www.nasa.gov/image-detail/iss075e0292191/" target="_blank" rel="noopener">
+        <img src="https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0292191orig.jpg?w=1600" alt="A Colorful View from the International Space Station" decoding="async">
+      </a>
+      <div class="potd-text">
+        <div class="eyebrow">Tonight’s picture · NASA Image of the Day</div>
+        <h2>A Colorful View from the International Space Station</h2>
+        <p>The colorful lights of fishing boats and cities across Southeast Asia illuminate this long exposure photograph from the International Space Station as it orbited above Earth.</p>
+      </div>
+    </section>
+    <section class="section sky" id="tonights-sky" data-sec="tonights-sky" data-name="Tonight’s sky over Amman">
+      <div class="section-head"><h2 class="section-title">Tonight’s sky over Amman</h2><button class="hide-sec" type="button" data-sec="tonights-sky" aria-label="Hide Tonight’s sky over Amman">Hide</button></div>
+      <div class="sky-grid">
+        <div class="sky-weather rating-poor">
+          <div class="sky-label">Stargazing outlook</div>
+          <strong>Cloudy tonight</strong>
+          <div class="cloud-row" aria-label="Cloud cover by hour"><span class="cloud-chip" style="--c:77"><b>00:00</b>77%<span> cloud</span></span></div>
+        </div>
+        <div class="sky-moon"><svg class="moon" viewBox="-34 -34 68 68" role="img" aria-label="1% of the moon lit"><circle r="30" class="moon-dark"/><path d="M0,-30 A30,30 0 0 1 0,30 A29.64,30 0 0 0 0,-30 Z" class="moon-lit"/></svg>
+          <div><div class="sky-label">Moon</div><strong>New moon</strong><span>1% lit · sets 17:36</span></div>
+        </div><div class="sky-items"><div class="sky-item"><div class="sky-label">Sun</div><p>Sunset 17:32 · fully dark from 18:59</p></div><div class="sky-item"><div class="sky-label">Planets to see</div><ul><li><strong>Jupiter</strong> very bright, in the east, low (12°) at 23:45</li><li><strong>Saturn</strong> easy to see, in the south-west, high (55°) at 21:00</li></ul></div><div class="sky-item"><div class="sky-label">Space station</div><p>No evening passes this week; at the moment it's only visible before dawn (next: Fri 11 Dec, 06:14).</p></div><div class="sky-item"><div class="sky-label">Meteors</div><ul><li><strong>Geminids</strong> active; peaks 14 December: up to about 150 an hour at its peak from a dark site.</li></ul></div></div><div class="sky-item sky-coming"><div class="sky-label">Coming up</div><ul><li><strong>Tue 22 Dec</strong> Ursids meteor shower peaks (up to about 10 an hour).</li></ul></div>
+      </div>
+      <p class="sky-foot">Times are local to Amman. Away from city lights you’ll see much more.</p>
+    </section>
+    <section class="section picks" id="tonights-picks" data-sec="tonights-picks" data-name="Tonight’s picks">
+      <div class="section-head"><h2 class="section-title">Tonight’s picks</h2><button class="hide-sec" type="button" data-sec="tonights-picks" aria-label="Hide Tonight’s picks">Hide</button></div>
+      <div class="pick-grid">
+      <article class="story pick" data-k="https://bigthink.com/starts-with-a-bang/5-science-lessons-future-hopes-roman-images">
+        <div class="thumb"><img src="https://bigthink.com/wp-content/uploads/2026/12/coverroman.jpg?quality=85&amp;w=640" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          <div class="pick-label">Long Read</div>
+          <div class="meta"><span class="source">Big Think</span><time datetime="2026-12-09T07:00:00+00:00"></time><span class="mins">21 min read</span></div>
+          <h3><a href="https://bigthink.com/starts-with-a-bang/5-science-lessons-future-hopes-roman-images/" target="_blank" rel="noopener">5 science lessons and future hopes from Roman’s first images</a></h3>
+          <p>Back in 1990, the Hubble Space Telescope launched: the premier flagship mission of NASA, and an observatory that would go on to revolutionize our view of the Universe. In 2021, the JWST launched: a successor observatory that went much farther into the…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story pick no-image" data-k="https://www.thelancet.com/journals/eclinm/article/piis2589-5370(26)00654-1/fulltext">
+        
+        <div class="text">
+          <div class="pick-label">From the Journals</div>
+          <div class="meta"><span class="source">eClinicalMedicine</span><span class="badge">Open access</span><time datetime="2026-12-09T06:17:17+00:00"></time></div>
+          <h3><a href="https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(26)00654-1/fulltext?rss=yes" target="_blank" rel="noopener">Actionable guidance for the secondary use of real-world hospital data with a focus on health technology assessment: a Delphi consensus statement</a></h3>
+          <p>Hospital-based real-world data are underused for supporting policy making, because there is no agreement on how hospital-based real-world evidence could inform health technology assessment and other forms of secondary use. We conducted a three-round modified…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story pick" data-k="https://www.universetoday.com/articles/nasa-and-italian-space-agency-partner-to-build-and-launch-lunar-base-habitat">
+        <div class="thumb"><img src="https://www.universetoday.com/article_images/moon-base-v-1-1-5-22-26_20261209_193123.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          <div class="pick-label">Space &amp; Stars</div>
+          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-09T20:55:21+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.universetoday.com/articles/nasa-and-italian-space-agency-partner-to-build-and-launch-lunar-base-habitat" target="_blank" rel="noopener">NASA and Italian Space Agency Partner to Build and Launch Lunar Base Habitat</a></h3>
+          <p>NASA Administrator Jared Isaacman and Italian Space Agency (ASI) Special Commissioner/Ambassador Mario Cospito have signed an agreement on Dec. 8th, 2026, to build and launch the Multi-Purpose Habitation module to the lunar surface.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="space-stars" data-sec="space-stars" data-name="Space &amp; Stars">
+      <div class="section-head"><h2 class="section-title">Space &amp; Stars</h2><button class="hide-sec" type="button" data-sec="space-stars" aria-label="Hide Space &amp; Stars">Hide</button></div>
+      <div class="stories">
+      <article class="story" data-k="https://phys.org/news/2026-12-radio-telescopes-plasma-clumps-colliding.html">
+        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/a-cosmic-collision-in.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-09T16:40:01-05:00"></time></div>
+          <h3><a href="https://phys.org/news/2026-12-radio-telescopes-plasma-clumps-colliding.html" target="_blank" rel="noopener">Radio telescopes catch plasma clumps colliding in a black hole jet</a></h3>
+          <p>An international research team from Japan, South Korea, China, Russia, and Italy has observed a faster clump of plasma catching up with a slower one in the jet of the active galaxy 3C 111, accompanied by an increase in radio brightness. Collisions of this…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.theguardian.com/science/2026/dec/09/dwarf-planet-discovered-tess-tno-2-ai">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/cee9ba8e81ccfa4707b83aa2fd24aa5f9338ecad/436_110_1180_944/master/1180.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=287a88c61179028b3b49ce1e58d69cca" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-09T17:31:40+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.theguardian.com/science/2026/dec/09/dwarf-planet-discovered-tess-tno-2-ai" target="_blank" rel="noopener">New dwarf planet identified beyond Neptune – with a little help from AI</a></h3>
+          <p>Tess TNO-2, one-third the diameter of Pluto, was discovered independently by researchers in the US and Canada A group of astronomers have uncovered a new dwarf planet beyond Neptune with the help of AI. The dwarf planet, known as Tess TNO-2, is estimated to…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.universetoday.com/articles/rogue-moons-the-next-frontier-of-habitability">
+        <div class="thumb"><img src="https://www.universetoday.com/article_images/ELM_copy_20261209_154703.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-09T16:18:29+00:00"></time><span class="mins">6 min read</span></div>
+          <h3><a href="https://www.universetoday.com/articles/rogue-moons-the-next-frontier-of-habitability" target="_blank" rel="noopener">Rogue Moons: The Next Frontier of Habitability?</a></h3>
+          <p>The Milky Way could host billions of free-floating or rogue planets. They&#x27;re ejected by planet-planet scattering early in a solar system&#x27;s life. Researchers have shown that some of them can hold onto their moons when ejected. New research shows how some of…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="medicine" data-sec="medicine" data-name="Medicine">
+      <div class="section-head"><h2 class="section-title">Medicine</h2><button class="hide-sec" type="button" data-sec="medicine" aria-label="Hide Medicine">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://sciencebasedmedicine.org/dengue-rising">
+        <div class="thumb"><img src="https://sciencebasedmedicine.org/wp-content/uploads/2026/12/Aedes_aegypti_feeding-480x443.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Science-Based Medicine</span><time datetime="2026-12-09T13:39:42+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://sciencebasedmedicine.org/dengue-rising/" target="_blank" rel="noopener">Dengue Rising</a></h3>
+          <p>According to the WHO, the world is making steady progress in reducing the global burden of disease, especially infectious diseases. However, there are some notable exceptions. Malaria is on the rise, for example. Vaccination rates also haven’t fully rebounded…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.thetransmitter.org/sex-hormones/estrogen-fluctuations-shape-neural-behavioral-flexibility">
+        <div class="thumb"><img src="https://www.thetransmitter.org/wp-content/uploads/2026/12/cropped-525-social-estrogen-cortical-dynamics.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">The Transmitter</span><time datetime="2026-12-09T05:00:13+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.thetransmitter.org/sex-hormones/estrogen-fluctuations-shape-neural-behavioral-flexibility/" target="_blank" rel="noopener">Estrogen fluctuations shape neural, behavioral flexibility</a></h3>
+          <p>Elevated levels of the sex hormone in mice alter cortical dynamics to promote persistence in network organization, single-neuron coding, population dynamics and behavior, new research finds.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://retractionwatch.com/2026/12/08/animal-nutrition-researcher-loses-three-papers-for-manipulation-with-more-under-investigation">
+        <div class="thumb"><img src="https://retractionwatch.com/wp-content/uploads/2026/12/poultry-science-cover-elsevier.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Retraction Watch</span><time datetime="2026-12-08T19:25:13+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://retractionwatch.com/2026/12/08/animal-nutrition-researcher-loses-three-papers-for-manipulation-with-more-under-investigation/" target="_blank" rel="noopener">Animal nutrition researcher loses three papers for manipulation, with more under investigation</a></h3>
+          <p>The official journal for the Poultry Science Association has retracted three papers by one research group for data duplication, overlap and manipulation. Three other articles by the same researchers are under investigation by other publishers. Ahmed Elolimy…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story no-image" data-k="https://www.science.org/content/blog-post/brain-we-go">
+        
+        <div class="text">
+          
+          <div class="meta"><span class="source">In the Pipeline (Derek Lowe)</span><time datetime="2026-12-08T02:28:40+00:00"></time></div>
+          <h3><a href="https://www.science.org/content/blog-post/brain-we-go" target="_blank" rel="noopener">Into the Brain We Go</a></h3>
+          <p>Getting therapeutics across the blood-brain barrier is a long, long-standing problem in drug discovery. As those in the field appreciate, the blood vessels in the brain (and boy, are there a lot of them) have particularly tight cellular membrane junctions in…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.sensible-med.com/p/does-single-payer-mean-less-waste">
+        <div class="thumb"><img src="https://substackcdn.com/image/fetch/$s_!rThn!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F176f50c8-657a-4c88-910e-fb85dda11f80_1078x1728.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Sensible Medicine</span><time datetime="2026-12-06T17:25:19+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.sensible-med.com/p/does-single-payer-mean-less-waste" target="_blank" rel="noopener">Does single payer mean less waste? less overhead?</a></h3>
+          <p>As discussions of Medicare for all ramp up— I am reminded of a popular refrain: Medicare delivers health care spending with the least amount of waste.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="from-the-journals" data-sec="from-the-journals" data-name="From the Journals">
+      <div class="section-head"><h2 class="section-title">From the Journals</h2><button class="hide-sec" type="button" data-sec="from-the-journals" aria-label="Hide From the Journals">Hide</button></div>
+      <div class="stories">
+      <article class="story no-image" data-k="https://www.nature.com/articles/s41591-026-04804-w">
+        
+        <div class="text">
+          
+          <div class="meta"><span class="source">Nature Medicine</span><span class="badge">Open access</span><time datetime="2026-12-09T00:00:00+00:00"></time><span class="mins">1 min read</span></div>
+          <h3><a href="https://www.nature.com/articles/s41591-026-04804-w" target="_blank" rel="noopener">Neoadjuvant endocrine therapy and ribociclib in high-risk HR+/HER2− early breast cancer: the phase 2 RIBOLARIS trial</a></h3>
+          <p>In a prespecified interim analysis of the phase 2 RIBOLARIS trial, 6 months of neoadjuvant ribociclib plus endocrine therapy induced substantial molecular and pathological downstaging, enabling 51.8% of evaluable patients to omit adjuvant chemotherapy based…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story no-image" data-k="https://www.thelancet.com/journals/eclinm/article/piis2589-5370(26)00603-6/fulltext">
+        
+        <div class="text">
+          
+          <div class="meta"><span class="source">eClinicalMedicine</span><span class="badge">Open access</span><time datetime="2026-12-08T21:14:55+00:00"></time></div>
+          <h3><a href="https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(26)00603-6/fulltext?rss=yes" target="_blank" rel="noopener">Efficacy of digital mental health interventions in children and adolescents: umbrella review of the meta-analytical evidence</a></h3>
+          <p>DMHIs were associated with short-term improvement across several outcome domains, varying by modality and diagnosis, with the most consistent evidence for anxiety symptoms. Certainty was low-moderate, and effects larger against waitlist than usual care. DMHIs…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story no-image" data-k="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856771">
+        
+        <div class="text">
+          
+          <div class="meta"><span class="source">JAMA Network Open</span><span class="badge">Open access</span><time datetime="2026-11-18T00:00:00+00:00"></time></div>
+          <h3><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856771" target="_blank" rel="noopener">Sleep-Wake Cycle Profiles and Incident Dementia and Cognitive Decline in Older Adults</a></h3>
+          <p>Conclusions: In this cohort study of 3973 older adults, consideration of all SWC dimensions was important in identifying profiles associated with cognitive outcomes; further studies are needed to evaluate whether SWC interventions reduce the risk or delay onset of dementia.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="physics" data-sec="physics" data-name="Physics">
+      <div class="section-head"><h2 class="section-title">Physics</h2><button class="hide-sec" type="button" data-sec="physics" aria-label="Hide Physics">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209">
+        <div class="thumb"><img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Quanta Magazine</span><time datetime="2026-12-09T17:05:25+00:00"></time><span class="mins">20 min read</span></div>
+          <h3><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener">AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem</a></h3>
+          <p>A pair of dramatic breakthroughs have revived a dormant area of mathematical physics. Now the researchers scrambling to keep up are reinventing the way they work as they go. The post AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://phys.org/news/2026-12-virtually-pulses-peer-tissue-fog.html">
+        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/virtually-shaped-light.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-09T17:20:03-05:00"></time></div>
+          <h3><a href="https://phys.org/news/2026-12-virtually-pulses-peer-tissue-fog.html" target="_blank" rel="noopener">Virtually shaped light pulses let researchers peer into tissue or through fog</a></h3>
+          <p>Capturing fast-moving action invisible to the eye—the wings of a hummingbird hovering at a flower or a rifle bullet tearing through an apple—wasn&#x27;t possible until the advent of high-speed photography, which can freeze fast-moving objects in still images. But…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="http://link.aps.org/doi/10.1103/physics.19.s148">
+        <div class="thumb"><img src="https://physics.aps.org/assets/10.1103/Physics.19.s148/figure/1/large" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">APS Physics</span><time datetime="2026-12-08T10:00:00+00:00"></time></div>
+          <h3><a href="http://link.aps.org/doi/10.1103/Physics.19.s148" target="_blank" rel="noopener">Tiny Detector Has Triple Vision</a></h3>
+          <p>Author(s): Ryan Wilkinson A single microscopic detector, combined with machine learning, can determine the brightness, color, and polarization of incoming light. [Physics 19, s148] Published Tue Dec 08, 2026</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="technology" data-sec="technology" data-name="Technology">
+      <div class="section-head"><h2 class="section-title">Technology</h2><button class="hide-sec" type="button" data-sec="technology" aria-label="Hide Technology">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin">
+        <div class="thumb"><img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2213358269-1024x648.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Ars Technica</span><time datetime="2026-12-09T19:24:38+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/" target="_blank" rel="noopener">Backblaze customer found a tracking pixel that sent user file names to LinkedIn</a></h3>
+          <p>Backblaze accidentally added a Facebook pixel to some website pages in 2021, too.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/9bba/live/ba06fef0-f3ef-11f1-b8ff-c92a45682c89.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-09T19:19:54+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">NI numbers and account information stolen in Hargreaves Lansdown cyber-attack</a></h3>
+          <p>Other personal information including names and dates of birth was compromised in the incident.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://spectrum.ieee.org/future-proof-careers-ai">
+        <div class="thumb"><img src="https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-digitized-graduation-cap-on-a-students-head.jpg?id=68876844&amp;width=980" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">IEEE Spectrum</span><time datetime="2026-12-09T19:00:02+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://spectrum.ieee.org/future-proof-careers-ai" target="_blank" rel="noopener">How to Future-Proof Careers in the Age of AI</a></h3>
+          <p>Preuniversity students are watching the rise of artificial intelligence and are wondering: What can I study in college that is future-proof? The premise that AI will substantially reconfigure labor markets is well established. The 2025 World Economic Forum…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="long-read" data-sec="long-read" data-name="Long Read">
+      <div class="section-head"><h2 class="section-title">Long Read</h2><button class="hide-sec" type="button" data-sec="long-read" aria-label="Hide Long Read">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://knowablemagazine.org/content/article/physical-world/2026/the-top-science-stories-2026-in-physics">
+        <div class="thumb"><img src="https://knowablemagazine.org/docserver/fulltext/top-physical-world-2026-500x288.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Knowable Magazine</span><time datetime="2026-12-09T00:00:09+00:00"></time></div>
+          <h3><a href="https://knowablemagazine.org/content/article/physical-world/2026/the-top-science-stories-2026-in-physics" target="_blank" rel="noopener">The year’s top science stories: Physicists highlight strides and surprises in 2026</a></h3>
+          <p>New eyes are surveying the skies for exoplanets, black holes and more — plus a possible glimpse of dark matter and how AI is upending research</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://bigthink.com/starts-with-a-bang/line-separating-planets-brown-dwarfs">
+        <div class="thumb"><img src="https://bigthink.com/wp-content/uploads/2026/12/gaia-planets.jpg?quality=85&amp;w=640" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Big Think</span><time datetime="2026-12-08T07:00:00+00:00"></time><span class="mins">17 min read</span></div>
+          <h3><a href="https://bigthink.com/starts-with-a-bang/line-separating-planets-brown-dwarfs/" target="_blank" rel="noopener">A kill shot for the line separating planets and brown dwarfs</a></h3>
+          <p>One of the most oft-repeated lines in astronomy and astrophysics is that fusion determines everything about a large, massive ball of gas. Have too little mass, and you don’t initiate fusion at all; you only have the heat from gravitational contraction and…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207">
+        <div class="thumb"><img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Default.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Quanta Magazine</span><time datetime="2026-12-07T15:30:54+00:00"></time><span class="mins">14 min read</span></div>
+          <h3><a href="https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207/" target="_blank" rel="noopener">What Can We Learn From the Absurdity of Boltzmann Brains?</a></h3>
+          <p>Statistical mechanics suggests that we could be disembodied brains at the end of the universe. Avoiding that conclusion can offer a useful theoretical measuring stick. The post What Can We Learn From the Absurdity of Boltzmann Brains? first appeared on Quanta…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="across-the-sciences" data-sec="across-the-sciences" data-name="Across the Sciences">
+      <div class="section-head"><h2 class="section-title">Across the Sciences</h2><button class="hide-sec" type="button" data-sec="across-the-sciences" aria-label="Hide Across the Sciences">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028">
+        <div class="thumb"><img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Google-MIT-quantum-computer-1152x648.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Ars Technica</span><time datetime="2026-12-09T20:36:12+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028/" target="_blank" rel="noopener">Google will spin up quantum computer at MIT in 2028</a></h3>
+          <p>Google is being paid an undisclosed sum to build and operate the computer for MIT.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.theguardian.com/world/2026/dec/09/italy-build-first-homes-humans-moon-nasa-deal">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/e110b6e41c2bc9f7a91d047c6dc40ad21ed83aa0/732_0_2025_1620/master/2025.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=40d1b6cc43d74e0bf3a8074c0992ed84" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-09T17:07:20+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.theguardian.com/world/2026/dec/09/italy-build-first-homes-humans-moon-nasa-deal" target="_blank" rel="noopener">Italy strikes deal with Nasa to build first home for humans on the moon</a></h3>
+          <p>Giorgia Meloni calls agreement to develop pressurised habitat for astronauts ‘significant achievement’ Italy has struck a deal with the US to build the first home for humans on the moon – a move the Italian prime minister, Giorgia Meloni, hailed as a…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story no-image" data-k="https://www.science.org/content/article/math-teacher-heads-congress-former-students-part-his-team">
+        
+        <div class="text">
+          
+          <div class="meta"><span class="source">Science</span><time datetime="2026-12-09T12:00:00+00:00"></time></div>
+          <h3><a href="https://www.science.org/content/article/math-teacher-heads-congress-former-students-part-his-team" target="_blank" rel="noopener">Math teacher heads to Congress—with former students as part of his team</a></h3>
+          <p>Democrat Jake Johnson inspired a generation of Minnesota students to work on his successful campaign</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="nature" data-sec="nature" data-name="Nature">
+      <div class="section-head"><h2 class="section-title">Nature</h2><button class="hide-sec" type="button" data-sec="nature" aria-label="Hide Nature">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://news.mongabay.com/2026/12/dugongs-could-play-a-surprising-role-in-boosting-marine-carbon-storage">
+        <div class="thumb"><img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2026/12/09203323/Dugongs_Photo3-768x512.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Mongabay</span><time datetime="2026-12-09T20:37:08+00:00"></time><span class="mins">5 min read</span></div>
+          <h3><a href="https://news.mongabay.com/2026/12/dugongs-could-play-a-surprising-role-in-boosting-marine-carbon-storage/" target="_blank" rel="noopener">Dugongs could play a surprising role in boosting marine carbon storage</a></h3>
+          <p>Dugongs glide through the warm, shallow waters of the Persian Gulf, steering their rotund bodies with smooth sweeps of their paddle-like flippers. Like their manatee cousins, they are often called sea cows and spend much of their days grazing in the seagrass…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.bbc.co.uk/news/articles/cr8943k4890lo">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/675b/live/80ed8370-f401-11f1-8195-9b194497d3ab.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-09T16:15:16+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/news/articles/cr8943k4890lo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Elephant grave offers rare glimpse into life of early humans</a></h3>
+          <p>The remains of a giant elephant have provided a rare glimpse into the lives of some of the earliest humans.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.theguardian.com/commentisfree/2026/dec/09/homes-wildlife-datacentres-planning-laws">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/fcbe6a8fd002f5ac7731f573e7f3f10b36aabfa3/966_0_6827_5464/master/6827.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=bbaf46d05caeb40ac330b6382dade3f6" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-09T07:00:02+00:00"></time><span class="mins">5 min read</span></div>
+          <h3><a href="https://www.theguardian.com/commentisfree/2026/dec/09/homes-wildlife-datacentres-planning-laws" target="_blank" rel="noopener">The row about ‘new homes v wildlife’ was bogus. Now I see it was about datacentres all along | George Monbiot</a></h3>
+          <p>While the homes we need are not materialising, datacentres are being pushed through thanks to new planning rules They don’t build many houses when the price is high, in case it depresses the market and reduces their margins. They don’t build many houses when…</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="section" id="tennis" data-sec="tennis" data-name="Tennis">
+      <div class="section-head"><h2 class="section-title">Tennis</h2><button class="hide-sec" type="button" data-sec="tennis" aria-label="Hide Tennis">Hide</button></div>
+      <div class="stories">
+      <article class="story lead" data-k="https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/506c/live/e4fce9c0-f341-11f1-99a1-253766e7ad8b.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">BBC Sport</span><time datetime="2026-12-25T15:36:25+00:00"></time><span class="mins">1 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/iplayer/episodes/m0033nbk/watch/p0prz4yh?at_mid=Mnkk9JFNu4&amp;at_campaign=BBC_Trailer_The_Baddies&amp;at_medium=display_ad&amp;at_campaign_type=owned&amp;at_nation=NET&amp;at_audience_id=SS&amp;at_product=iplayer&amp;at_brand=m0033nbk&amp;at_ptr_name=bbc&amp;at_ptr_type=media&amp;at_format=image&amp;at_objective=consumption&amp;at_link_title=BBC_Trailer_The_Baddies&amp;at_bbc_team=BBC" target="_blank" rel="noopener">First look: A fairy-tale comedy about a troll, a ghost and a witch</a></h3>
+          <p>Unwrap the adaptation of Julia Donaldson and Axel Scheffler&#x27;s story on Christmas Day</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.bbc.co.uk/sport/tennis/articles/c3vg2zlj5yzvo">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/c436/live/467d7610-f3ba-11f1-b002-47edb454bc46.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">BBC Sport</span><time datetime="2026-12-09T10:36:09+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/sport/tennis/articles/c3vg2zlj5yzvo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Raducanu set for Grand Slam return in Australia</a></h3>
+          <p>Former British number one Emma Raducanu is named on the entry list for the Australian Open in January.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story" data-k="https://www.skysports.com/tennis/news/12110/13621708/emma-raducanu-takes-protected-ranking-for-2027-australian-open-as-she-bids-to-return-from-injury">
+        <div class="thumb"><img src="https://e0.365dm.com/26/06/1920x1080/skysports-emma-raducanu-tennis_7284325.jpg?20260628093233" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Sky Sports</span><time datetime="2026-12-08T22:50:00+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.skysports.com/tennis/news/12110/13621708/emma-raducanu-takes-protected-ranking-for-2027-australian-open-as-she-bids-to-return-from-injury" target="_blank" rel="noopener">Raducanu uses protected ranking for Australian Open</a></h3>
+          <p>Emma Raducanu will use a protected ranking to compete at the 2027 Australian Open.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+    </main>
+    </div>
+
+    <footer>
+      <p class="goodnight">That’s all for tonight. Sleep well.</p>
+      <nav class="previous" id="nights" aria-label="Previous nights"><span class="nights-label">Previous nights</span><a href="../">Tonight</a><a href="2026-12-08.html">Tue 8 Dec</a><a href="2026-12-07.html">Mon 7 Dec</a><a href="2026-12-06.html">Sun 6 Dec</a><a href="2026-12-05.html">Sat 5 Dec</a><a href="2026-12-04.html">Fri 4 Dec</a><a href="2026-12-03.html">Thu 3 Dec</a><a href="2026-12-02.html">Wed 2 Dec</a></nav>
+      <p class="small">New stories every evening · <span id="built" data-built="2026-12-09T22:37:16.926981+00:00" data-live="" data-edition="2026-12-09" data-tz="Asia/Amman"></span></p>
+      <p class="small">From APS Physics · Aeon · Ars Technica · BBC · BBC Sport · BMJ Medicine · Big Think · ESA · IEEE Spectrum · In the Pipeline (Derek Lowe) · JAMA Network Open · Knowable Magazine · Medical Xpress · Mongabay · NASA · Nature · Nature Medicine · PLOS Medicine · Phys.org · Physics World · Quanta Magazine · Retraction Watch · Science · Science-Based Medicine · Sensible Medicine · Sky Sports · Smithsonian · The Guardian · The Transmitter · Ubitennis · Undark · Universe Today · eClinicalMedicine</p>
+      <p class="small"><button type="button" class="link-btn" id="welcome-again">How this page works</button></p>
+    </footer>
+  </div>
+
+  <dialog id="saved-panel" class="sheet" aria-labelledby="saved-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="saved-title">Saved reads <span id="saved-total"></span></h2>
+        <button type="button" class="panel-close" id="saved-close" aria-label="Close saved reads">✕</button>
+      </div>
+      <p class="panel-note">Kept on this device until you tap Done.</p>
+      <ul class="saved-items" id="saved-items"></ul>
+      <div class="saved-empty" id="saved-empty" hidden>
+        <p class="big">Nothing saved yet.</p>
+        <p>Tap <strong>Save for later</strong> on any story and it will wait here, through the daily updates, until you’ve read it.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="arrange-panel" class="sheet" aria-labelledby="arrange-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="arrange-title">Arrange sections</h2>
+        <button type="button" class="panel-close" id="arrange-close" aria-label="Close arrange sections">✕</button>
+      </div>
+      <p class="panel-note">Show, hide and reorder the sections. Kept on this device.</p>
+      <ul class="arrange-list" id="arrange-list"></ul>
+      <button type="button" class="reset" id="arrange-reset">Reset to the original order</button>
+    </div>
+  </dialog>
+
+  <div class="ptr" id="ptr" aria-hidden="true" hidden>Pull to refresh</div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button type="button" id="toast-action"></button>
+  </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var built = new Date(document.getElementById("built").dataset.built);
+  var ref = isNaN(built) ? new Date() : built;
+
+  var h = new Date().getHours();
+  document.getElementById("greeting").textContent =
+    h >= 18 || h < 4 ? "Good evening. A few good things to read before sleep."
+                     : "A few good things to read before sleep.";
+
+  // "Today", "Yesterday", "3 days ago", counted from when this edition was made.
+  var DAY = 864e5, refMidnight = new Date(ref).setHours(0, 0, 0, 0);
+  function daysAgo(t) { return Math.floor((refMidnight - new Date(t).setHours(0, 0, 0, 0)) / DAY); }
+  document.querySelectorAll("time[datetime]").forEach(function (el) {
+    var d = new Date(el.getAttribute("datetime"));
+    if (isNaN(d)) return;
+    var n = daysAgo(d);
+    el.textContent = n <= 0 ? "Today" : n === 1 ? "Yesterday" : n + " days ago";
+  });
+  if (!isNaN(built)) {
+    document.getElementById("built").textContent =
+      "updated " + built.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+  }
+
+  // ---- preferences ----
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var themeBtn = document.getElementById("theme");
+  function isPaper() { return root.dataset.mood === "paper"; }
+  function syncThemeBtn() {
+    themeBtn.textContent = isPaper() ? "☀︎" : "☾";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = isPaper() ? "#f3ead8" : "#14110e";
+  }
+  syncThemeBtn();
+  themeBtn.onclick = function () {
+    if (isPaper()) delete root.dataset.mood; else root.dataset.mood = "paper";
+    put("br-theme", isPaper() ? "paper" : "night"); syncThemeBtn();
+  };
+  function size() { return parseFloat(getComputedStyle(root).getPropertyValue("--size")) || 20; }
+  function setSize(px) { px = Math.max(16, Math.min(28, px)); root.style.setProperty("--size", px + "px"); put("br-size", px); }
+  document.getElementById("smaller").onclick = function () { setSize(size() - 2); };
+  document.getElementById("bigger").onclick = function () { setSize(size() + 2); };
+
+  // ---- Saved for later & Continue reading (kept on each reader's own device, survives the daily update) ----
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+  function store(k, v) { put(k, JSON.stringify(v)); }
+
+  function fromCard(card) {
+    var a = card.querySelector("h3 a"), p = card.querySelector(".text > p"), img = card.querySelector(".thumb img");
+    return {
+      k: card.dataset.k, l: a.href, t: a.textContent, s: card.querySelector(".source").textContent, at: Date.now(),
+      d: p ? p.textContent.slice(0, 240) : "",
+      // Only remember web images; embedded preview images are too large to store.
+      i: img && /^https?:/.test(img.getAttribute("src")) ? img.getAttribute("src") : ""
+    };
+  }
+  function shortDay(t) {
+    var n = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / DAY);
+    return n <= 0 ? "today" : n === 1 ? "yesterday" : new Date(t).toLocaleDateString(undefined, { weekday: "long" });
+  }
+
+  function row(item, verb, listKey) {
+    var li = document.createElement("li");
+    var div = document.createElement("div"); div.className = "row";
+    var a = document.createElement("a");
+    a.href = item.l; a.target = "_blank"; a.rel = "noopener"; a.textContent = item.t;
+    a.dataset.k = item.k; a.dataset.s = item.s;
+    var meta = document.createElement("span");
+    meta.textContent = item.s + " · " + verb + " " + shortDay(item.at);
+    div.appendChild(a); div.appendChild(meta);
+    var done = document.createElement("button");
+    done.type = "button"; done.className = "done"; done.textContent = "Done";
+    done.setAttribute("aria-label", "Remove “" + item.t + "”");
+    done.onclick = function () {
+      store(listKey, load(listKey).filter(function (x) { return x.k !== item.k; }));
+      renderShelf();
+    };
+    li.appendChild(div); li.appendChild(done);
+    return li;
+  }
+
+  // Re-rendering the shelf changes its height; keep the page from jumping for a reader further down.
+  function renderShelf() {
+    var shelf = document.getElementById("shelf");
+    var before = shelf.offsetHeight, above = shelf.getBoundingClientRect().bottom < 0;
+
+    // Saved stories live in the Saved panel, so they're left out here.
+    var savedKeys = load("br-saved").map(function (x) { return x.k; });
+    var weekAgo = Date.now() - 7 * DAY;
+    var opened = load("br-opened").filter(function (x) { return x.at > weekAgo && savedKeys.indexOf(x.k) < 0; }).slice(0, 3);
+
+    var cl = document.getElementById("continue-list");
+    cl.textContent = "";
+    opened.forEach(function (x) { cl.appendChild(row(x, "opened", "br-opened")); });
+    document.getElementById("continue-block").hidden = !opened.length;
+    shelf.hidden = !opened.length;
+
+    if (above) window.scrollBy(0, shelf.offsetHeight - before);
+  }
+
+  // ---- Saved reads panel ----
+  var panel = document.getElementById("saved-panel");
+  var openBtn = document.getElementById("saved-open");
+
+  function syncSavedCount() {
+    var n = load("br-saved").length;
+    document.getElementById("saved-count").textContent = n;
+    openBtn.classList.toggle("has-items", n > 0);
+    openBtn.setAttribute("aria-label", "Saved reads, " + n + (n === 1 ? " story" : " stories"));
+  }
+
+  function renderPanel() {
+    var saved = load("br-saved"), list = document.getElementById("saved-items");
+    list.textContent = "";
+    document.getElementById("saved-total").textContent = saved.length ? "(" + saved.length + ")" : "";
+    document.getElementById("saved-empty").hidden = saved.length > 0;
+    saved.forEach(function (item) {
+      var li = document.createElement("li"); li.className = "saved-item";
+      if (item.i) {
+        var img = document.createElement("img");
+        img.src = item.i; img.alt = ""; img.loading = "lazy";
+        img.onerror = function () { img.remove(); };
+        li.appendChild(img);
+      }
+      var div = document.createElement("div"); div.className = "row";
+      var a = document.createElement("a");
+      a.href = item.l; a.target = "_blank"; a.rel = "noopener"; a.textContent = item.t;
+      a.dataset.k = item.k; a.dataset.s = item.s;
+      var meta = document.createElement("span"); meta.className = "meta-line";
+      meta.textContent = item.s + " · saved " + shortDay(item.at);
+      div.appendChild(a); div.appendChild(meta);
+      if (item.d) { var p = document.createElement("p"); p.textContent = item.d; div.appendChild(p); }
+      var actions = document.createElement("div"); actions.className = "actions";
+      var read = document.createElement("a");
+      read.className = "read"; read.href = item.l; read.target = "_blank"; read.rel = "noopener";
+      read.textContent = "Read"; read.dataset.k = item.k; read.dataset.s = item.s; read.dataset.t = item.t;
+      var done = document.createElement("button");
+      done.type = "button"; done.className = "done"; done.textContent = "Done";
+      done.setAttribute("aria-label", "Done reading “" + item.t + "”, remove it");
+      done.onclick = function () { removeSaved(item.k); };
+      actions.appendChild(read); actions.appendChild(done);
+      div.appendChild(actions);
+      li.appendChild(div);
+      list.appendChild(li);
+    });
+  }
+
+  function refreshSaved() { syncSaveButtons(); syncSavedCount(); if (panel.open) renderPanel(); renderShelf(); }
+
+  function removeSaved(k) {
+    var saved = load("br-saved"), at = -1;
+    saved.forEach(function (x, n) { if (x.k === k) at = n; });
+    if (at < 0) return;
+    var removed = saved.splice(at, 1)[0];
+    store("br-saved", saved);
+    refreshSaved();
+    toast("Removed from Saved", "Undo", function () {
+      var now = load("br-saved");
+      if (!now.some(function (x) { return x.k === removed.k; })) now.splice(Math.min(at, now.length), 0, removed);
+      store("br-saved", now);
+      refreshSaved();
+    });
+  }
+
+  // Side sheets (Saved reads, Arrange sections) share one open/close behaviour.
+  function openSheet(d) {
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    root.classList.add("panel-open");
+    // The toast belongs to whichever layer is on top, so Undo stays visible above the sheet.
+    toastEl.hidden = true;
+    d.querySelector(".panel").appendChild(toastEl);
+  }
+  function closeSheet(d) { if (d.close) d.close(); else { d.removeAttribute("open"); onSheetClosed(); } }
+  function onSheetClosed() { root.classList.remove("panel-open"); document.body.appendChild(toastEl); }
+  document.querySelectorAll("dialog.sheet").forEach(function (d) {
+    d.addEventListener("close", onSheetClosed);
+    d.addEventListener("click", function (e) { if (e.target === d) closeSheet(d); });  // tap outside the sheet
+  });
+
+  function openSaved() { renderPanel(); openSheet(panel); }
+  openBtn.onclick = openSaved;
+  document.getElementById("saved-close").onclick = function () { closeSheet(panel); };
+
+  // ---- small toast with one action (View / Undo) ----
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(text, actionLabel, action) {
+    document.getElementById("toast-text").textContent = text;
+    var btn = document.getElementById("toast-action");
+    btn.textContent = actionLabel;
+    btn.onclick = function () { toastEl.hidden = true; action(); };
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 5000);
+  }
+
+  function syncSaveButtons() {
+    var keys = load("br-saved").map(function (x) { return x.k; });
+    document.querySelectorAll(".story[data-k]").forEach(function (card) {
+      var on = keys.indexOf(card.dataset.k) >= 0, btn = card.querySelector(".save");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = on ? "Saved ✓" : "Save for later";
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".save");
+    if (btn) {
+      var card = btn.closest(".story"), saved = load("br-saved");
+      var exists = saved.some(function (x) { return x.k === card.dataset.k; });
+      if (exists) { removeSaved(card.dataset.k); return; }
+      store("br-saved", [fromCard(card)].concat(saved).slice(0, 60));
+      refreshSaved();
+      toast("Saved for later", "View saved", openSaved);
+      return;
+    }
+    // Remember what the reader opens, for "Continue reading" next time.
+    var a = e.target.closest("a[href]");
+    if (!a) return;
+    var card2 = a.closest(".story[data-k]"), item = null;
+    if (card2) item = fromCard(card2);
+    else if (a.dataset.k) item = { k: a.dataset.k, l: a.href, t: a.dataset.t || a.textContent, s: a.dataset.s || "", at: Date.now() };
+    if (!item) return;
+    var opened = load("br-opened").filter(function (x) { return x.k !== item.k; });
+    store("br-opened", [item].concat(opened).slice(0, 12));
+  });
+
+  // ---- Arrange sections: hide and reorder, remembered on this device ----
+  var mainEl = document.querySelector("main"), jump = document.querySelector(".jump");
+  var arrangeBtn = document.getElementById("arrange-open"), arrangePanel = document.getElementById("arrange-panel");
+  var DEFAULT_ORDER = Array.prototype.map.call(mainEl.querySelectorAll("section[data-sec]"), function (x) { return x.dataset.sec; });
+
+  function getLayout() {
+    var v = {};
+    try { v = JSON.parse(localStorage.getItem("br-layout")) || {}; } catch (e) {}
+    var order = (v.order || []).filter(function (id) { return DEFAULT_ORDER.indexOf(id) >= 0; });
+    // Sections that are new since the reader arranged things go in at their usual place.
+    DEFAULT_ORDER.forEach(function (id, n) { if (order.indexOf(id) < 0) order.splice(Math.min(n, order.length), 0, id); });
+    return { order: order, hidden: (v.hidden || []).filter(function (id) { return DEFAULT_ORDER.indexOf(id) >= 0; }) };
+  }
+  function setLayout(l) { put("br-layout", JSON.stringify(l)); applyLayout(); }
+  function sectionName(id) { var el = document.querySelector('section[data-sec="' + id + '"]'); return el ? el.dataset.name : id; }
+
+  function applyLayout() {
+    var l = getLayout();
+    l.order.forEach(function (id) {
+      var sec = mainEl.querySelector('section[data-sec="' + id + '"]');
+      var link = jump.querySelector('a[data-sec="' + id + '"]');
+      if (sec) { mainEl.appendChild(sec); sec.hidden = l.hidden.indexOf(id) >= 0; }
+      if (link) { jump.insertBefore(link, arrangeBtn); link.hidden = l.hidden.indexOf(id) >= 0; }
+    });
+  }
+
+  function renderArrange() {
+    var l = getLayout(), list = document.getElementById("arrange-list");
+    list.textContent = "";
+    l.order.forEach(function (id, n) {
+      var on = l.hidden.indexOf(id) < 0;
+      var li = document.createElement("li"); if (!on) li.className = "off";
+      var label = document.createElement("label");
+      var box = document.createElement("input"); box.type = "checkbox"; box.checked = on;
+      box.onchange = function () {
+        var cur = getLayout();
+        cur.hidden = cur.hidden.filter(function (x) { return x !== id; });
+        if (!box.checked) cur.hidden.push(id);
+        setLayout(cur); renderArrange();
+      };
+      var name = document.createElement("span"); name.textContent = sectionName(id);
+      label.appendChild(box); label.appendChild(name);
+      li.appendChild(label);
+      [["↑", -1, "up"], ["↓", 1, "down"]].forEach(function (m) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "move"; b.textContent = m[0];
+        b.setAttribute("aria-label", "Move " + sectionName(id) + " " + m[2]);
+        b.disabled = (m[1] < 0 && n === 0) || (m[1] > 0 && n === l.order.length - 1);
+        b.onclick = function () {
+          var cur = getLayout(), at = cur.order.indexOf(id), to = at + m[1];
+          cur.order.splice(at, 1); cur.order.splice(to, 0, id);
+          setLayout(cur); renderArrange();
+          var again = document.getElementById("arrange-list").children[to];
+          if (again) { var same = again.querySelectorAll(".move")[m[1] < 0 ? 0 : 1]; if (same && !same.disabled) same.focus(); }
+        };
+        li.appendChild(b);
+      });
+      list.appendChild(li);
+    });
+  }
+
+  function openArrange() { renderArrange(); openSheet(arrangePanel); }
+  arrangeBtn.onclick = openArrange;
+  document.getElementById("arrange-close").onclick = function () { closeSheet(arrangePanel); };
+  document.getElementById("arrange-reset").onclick = function () {
+    try { localStorage.removeItem("br-layout"); } catch (e) {}
+    applyLayout(); renderArrange();
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".hide-sec");
+    if (!b) return;
+    var id = b.dataset.sec, cur = getLayout();
+    if (cur.hidden.indexOf(id) < 0) cur.hidden.push(id);
+    setLayout(cur);
+    toast(sectionName(id) + " hidden", "Undo", function () {
+      var now = getLayout();
+      now.hidden = now.hidden.filter(function (x) { return x !== id; });
+      setLayout(now);
+    });
+  });
+
+  // ---- Previous nights: the same row of buttons on every edition, the one being viewed highlighted ----
+  // Each edition was built on its own night, so the row is refreshed from the always-current list.
+  (function () {
+    var nav = document.getElementById("nights"), info = document.getElementById("built").dataset;
+    var isArchive = info.live !== "1", here = info.edition;
+    var base = isArchive ? "" : "archive/";
+    fetch(base + "editions.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.editions) return;
+        if (!nav) {  // the first night had no row yet
+          nav = document.createElement("nav"); nav.className = "previous"; nav.id = "nights";
+          nav.setAttribute("aria-label", "Previous nights");
+          var foot = document.querySelector("footer .goodnight");
+          foot.parentNode.insertBefore(nav, foot.nextSibling);
+        }
+        nav.textContent = "";
+        var label = document.createElement("span"); label.className = "nights-label"; label.textContent = "Previous nights";
+        nav.appendChild(label);
+        function add(text, href, current) {
+          var el = document.createElement(current ? "span" : "a");
+          el.textContent = text;
+          if (current) { el.className = "current"; el.setAttribute("aria-current", "page"); } else el.href = href;
+          nav.appendChild(el);
+        }
+        add("Tonight", isArchive ? "../" : "./", !isArchive);
+        data.editions.forEach(function (iso) {
+          if (iso === data.latest) return;  // that's Tonight
+          var d = new Date(iso + "T12:00:00");
+          var text = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
+          add(text, (isArchive ? "" : "archive/") + iso + ".html", isArchive && iso === here);
+        });
+        nav.hidden = nav.children.length < 3;
+      })
+      .catch(function () {});
+  })();
+
+  // ---- "New" tags: stories this device has not had on screen before ----
+  // Which stories were seen is kept on this device only. The tags are decided once, when the page
+  // loads, so a tag never vanishes while it is being read. A story counts as seen after it has been
+  // at least half on screen for a second. A device's first visit shows no tags (everything would be new).
+  (function () {
+    var KEEP = 30 * DAY;
+    function hash(str) {                       // short stand-in for a link, to keep storage small
+      var h = 5381; for (var n = 0; n < str.length; n++) h = ((h * 33) ^ str.charCodeAt(n)) >>> 0;
+      return h.toString(36);
+    }
+    var seen = {}, first = true;
+    try {
+      seen = JSON.parse(localStorage.getItem("br-seen")) || {};
+      first = localStorage.getItem("br-seen-since") === null;
+    } catch (e) { return; }                    // no storage (private browsing): no tags at all
+    var cutoff = Date.now() - KEEP;
+    Object.keys(seen).forEach(function (k) { if (seen[k] < cutoff) delete seen[k]; });
+    if (first) put("br-seen-since", String(Date.now()));
+
+    var cards = document.querySelectorAll(".story[data-k]");
+    cards.forEach(function (card) {
+      card.dataset.h = hash(card.dataset.k);
+      var meta = card.querySelector(".meta .source");
+      if (!first && !seen[card.dataset.h] && meta) {
+        var tag = document.createElement("span");
+        tag.className = "new-tag"; tag.textContent = "New";
+        meta.insertAdjacentElement("afterend", tag);
+      }
+    });
+
+    var dirty = false, saveTimer = null;
+    function save() {
+      dirty = false; clearTimeout(saveTimer);
+      put("br-seen", JSON.stringify(seen));
+    }
+    function later() { dirty = true; if (!saveTimer) saveTimer = setTimeout(function () { saveTimer = null; save(); }, 1500); }
+    document.addEventListener("visibilitychange", function () { if (document.hidden && dirty) save(); });
+    window.addEventListener("pagehide", function () { if (dirty) save(); });
+
+    if (!("IntersectionObserver" in window)) return;
+    var timers = new WeakMap();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var card = en.target;
+        if (en.isIntersecting) {
+          timers.set(card, setTimeout(function () {
+            if (!seen[card.dataset.h]) { seen[card.dataset.h] = Date.now(); later(); }
+            io.unobserve(card);
+          }, 1000));
+        } else if (timers.has(card)) { clearTimeout(timers.get(card)); timers.delete(card); }
+      });
+    }, { threshold: 0.5 });
+    cards.forEach(function (card) { io.observe(card); });   // cards in hidden sections never intersect
+  })();
+
+  // ---- Welcome card: shown once on each new reader's device ----
+  var welcome = document.getElementById("welcome");
+  var seenWelcome = false;
+  try { seenWelcome = localStorage.getItem("br-welcomed") === "1"; } catch (e) {}
+  if (!seenWelcome && document.getElementById("built").dataset.live === "1") welcome.hidden = false;
+  document.getElementById("welcome-ok").onclick = function () { welcome.hidden = true; put("br-welcomed", "1"); };
+  document.getElementById("welcome-again").onclick = function () {
+    welcome.hidden = false; welcome.scrollIntoView({ block: "start" });
+  };
+
+  // ---- Share a story: the device's share sheet, or copy the link ----
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".share");
+    if (!btn) return;
+    var a = btn.closest(".story").querySelector("h3 a");
+    var data = { title: a.textContent, url: a.href };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(a.href).then(function () { toast("Link copied", "OK", function () {}); },
+                                                function () { toast("Couldn't copy the link", "OK", function () {}); });
+    }
+  });
+
+  // ---- Pull to refresh in the home-screen app ----
+  // iPadOS gives home-screen web apps no pull-down refresh, so the page provides one there.
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  try { if (localStorage.getItem("br-force-ptr") === "1") standalone = true; } catch (e) {}
+  if (standalone) {
+    var ptr = document.getElementById("ptr"), PULL = 80, startY = null, startX = 0, pulled = 0;
+    var resetPtr = function () { ptr.hidden = true; ptr.classList.remove("ready"); startY = null; pulled = 0; };
+    window.addEventListener("touchstart", function (e) {
+      // Only from the very top of the page, one finger, and not while a panel is open.
+      if (window.scrollY <= 0 && e.touches.length === 1 && !root.classList.contains("panel-open")) {
+        startY = e.touches[0].clientY; startX = e.touches[0].clientX; pulled = 0;
+      } else startY = null;
+    }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (startY === null) return;
+      var dy = e.touches[0].clientY - startY, dx = e.touches[0].clientX - startX;
+      if (dy <= 0 || Math.abs(dx) > dy) { resetPtr(); return; }  // scrolling up, or swiping sideways
+      pulled = dy;
+      ptr.hidden = false;
+      ptr.style.transform = "translate(-50%, " + Math.min(dy, 140) * 0.4 + "px)";
+      ptr.style.opacity = Math.min(1, dy / PULL);
+      var ready = dy > PULL;
+      ptr.classList.toggle("ready", ready);
+      ptr.textContent = ready ? "Release to refresh" : "Pull to refresh";
+    }, { passive: true });
+    window.addEventListener("touchend", function () {
+      if (startY !== null && pulled > PULL) {
+        ptr.textContent = "Refreshing…";
+        location.reload();
+        return;
+      }
+      resetPtr();
+    }, { passive: true });
+    window.addEventListener("touchcancel", resetPtr, { passive: true });
+  }
+
+  applyLayout();
+  refreshSaved();
+  if (location.hash === "#saved") openSaved();
+  if (location.hash === "#arrange") openArrange();
+
+  // ---- Auto-refresh: when the reader comes back to the page, load tonight's edition if a newer one is out ----
+  // (Archive pages are meant to stay old, so only the live page does this.)
+  var lastCheck = 0;
+  function checkForNewEdition() {
+    if (document.getElementById("built").dataset.live !== "1" || Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    fetch("edition.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (info) {
+        if (!info || !info.built) return;                      // couldn't tell (offline): say nothing
+        if (!isNaN(built) && new Date(info.built) > built) {
+          // Guard against a reload loop if a cache still serves the old page for a few minutes.
+          try {
+            if (sessionStorage.getItem("br-reloaded-for") === info.built) { checkStale(); return; }
+            sessionStorage.setItem("br-reloaded-for", info.built);
+          } catch (e) {}
+          location.replace(location.pathname + "?edition=" + encodeURIComponent(info.built));
+          return;
+        }
+        checkStale();                                          // this is the newest edition there is
+      })
+      .catch(function () {});
+  }
+
+  // ---- Warn when the newest edition is older than it should be (a build was late or failed) ----
+  // Builds normally land well before the evening. If it is past 20:00 where the page is made and
+  // there is still no edition for today, or the newest edition is older than yesterday's, say so.
+  function checkStale() {
+    var d = document.getElementById("built").dataset, box = document.getElementById("stale");
+    if (!d.edition) return;
+    var now = {};
+    try {
+      new Intl.DateTimeFormat("en-CA", { timeZone: d.tz || "UTC", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { now[x.type] = x.value; });
+    } catch (e) { return; }
+    var today = now.year + "-" + now.month + "-" + now.day;
+    function shift(iso, n) { var t = new Date(iso + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+    var expected = +now.hour >= 20 ? today : shift(today, -1);
+    if (d.edition >= expected) { box.hidden = true; return; }
+    var made = new Date(d.edition + "T12:00:00Z").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+    box.textContent = d.edition === shift(today, -1)
+      ? "Tonight’s edition hasn’t arrived yet, so this is the one from " + made + ". Pull down to refresh in a little while."
+      : "This edition is from " + made + ". Newer ones should have arrived, so something may be wrong. Pull down to refresh.";
+    box.hidden = false;
+  }
+  checkForNewEdition();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForNewEdition(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) checkForNewEdition(); });
+  window.addEventListener("focus", checkForNewEdition);
+})();
+</script>
+</body>
+</html>
