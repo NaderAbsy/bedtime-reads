@@ -13,10 +13,9 @@
  },
  "https://bmjmedicine.bmj.com/rss/current.xml": {
   "name": "BMJ Medicine",
-  "fails": 1,
-  "last_ok": "2026-12-08",
-  "newest": "2026-12-02",
-  "last_error": "TimeoutError: The read operation timed out"
+  "fails": 0,
+  "last_ok": "2026-12-09",
+  "newest": "2026-12-02"
  },
  "https://feeds.aps.org/rss/recent/physics.xml": {
   "name": "APS Physics",
@@ -70,7 +69,7 @@
   "name": "PLOS Medicine",
   "fails": 0,
   "last_ok": "2026-12-09",
-  "newest": "2026-12-08"
+  "newest": "2026-12-09"
  },
  "https://knowablemagazine.org/rss": {
   "name": "Knowable Magazine",
@@ -112,7 +111,7 @@
   "name": "Retraction Watch",
   "fails": 0,
   "last_ok": "2026-12-09",
-  "newest": "2026-12-08"
+  "newest": "2026-12-09"
  },
  "https://sciencebasedmedicine.org/feed/": {
   "name": "Science-Based Medicine",
@@ -136,7 +135,7 @@
   "name": "ESA",
   "fails": 0,
   "last_ok": "2026-12-09",
-  "newest": "2026-12-08"
+  "newest": "2026-12-09"
  },
  "https://www.nasa.gov/feeds/iotd-feed/": {
   "name": "NASA",
