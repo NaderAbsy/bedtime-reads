@@ -13,15 +13,16 @@
  },
  "https://bmjmedicine.bmj.com/rss/current.xml": {
   "name": "BMJ Medicine",
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-10",
-  "newest": "2026-12-02"
+  "newest": "2026-12-02",
+  "last_error": "TimeoutError: The read operation timed out"
  },
  "https://feeds.aps.org/rss/recent/physics.xml": {
   "name": "APS Physics",
   "fails": 0,
   "last_ok": "2026-12-10",
-  "newest": "2026-12-09"
+  "newest": "2026-12-10"
  },
  "https://feeds.arstechnica.com/arstechnica/science": {
   "name": "Ars Technica",
@@ -111,7 +112,7 @@
   "name": "Retraction Watch",
   "fails": 0,
   "last_ok": "2026-12-10",
-  "newest": "2026-12-09"
+  "newest": "2026-12-10"
  },
  "https://sciencebasedmedicine.org/feed/": {
   "name": "Science-Based Medicine",
@@ -201,7 +202,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-10",
-  "newest": "2026-12-10"
+  "newest": "2026-12-11"
  },
  "https://www.theguardian.com/science/rss": {
   "name": "The Guardian",
@@ -255,6 +256,6 @@
   "name": "Universe Today",
   "fails": 0,
   "last_ok": "2026-12-10",
-  "newest": "2026-12-10"
+  "newest": "2026-12-11"
  }
 }
