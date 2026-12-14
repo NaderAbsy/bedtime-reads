@@ -45,13 +45,13 @@
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-13",
-  "newest": "2026-12-13"
+  "newest": "2026-12-14"
  },
  "https://feeds.bbci.co.uk/news/technology/rss.xml": {
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-13",
-  "newest": "2026-12-12"
+  "newest": "2026-12-13"
  },
  "https://feeds.bbci.co.uk/sport/tennis/rss.xml": {
   "name": "BBC Sport",
@@ -87,7 +87,7 @@
   "name": "Mongabay",
   "fails": 0,
   "last_ok": "2026-12-13",
-  "newest": "2026-12-12"
+  "newest": "2026-12-14"
  },
  "https://phys.org/rss-feed/physics-news/": {
   "name": "Phys.org",
