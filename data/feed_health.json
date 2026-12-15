@@ -9,7 +9,7 @@
   "name": "Big Think",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://bmjmedicine.bmj.com/rss/current.xml": {
   "name": "BMJ Medicine",
@@ -45,7 +45,7 @@
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://feeds.bbci.co.uk/news/technology/rss.xml": {
   "name": "BBC",
@@ -81,7 +81,7 @@
   "name": "Medical Xpress",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://news.mongabay.com/feed/": {
   "name": "Mongabay",
@@ -207,7 +207,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://www.theguardian.com/science/space/rss": {
   "name": "The Guardian",
@@ -237,13 +237,13 @@
   "name": "eClinicalMedicine",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://www.thetransmitter.org/feed/": {
   "name": "The Transmitter",
   "fails": 0,
   "last_ok": "2026-12-15",
-  "newest": "2026-12-14"
+  "newest": "2026-12-15"
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
