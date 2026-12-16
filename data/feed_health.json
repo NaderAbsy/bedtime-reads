@@ -231,13 +231,13 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.thelancet.com/rssfeed/eclinm_current.xml": {
   "name": "eClinicalMedicine",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.thetransmitter.org/feed/": {
   "name": "The Transmitter",
