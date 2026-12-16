@@ -39,19 +39,19 @@
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml": {
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://feeds.bbci.co.uk/news/technology/rss.xml": {
   "name": "BBC",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://feeds.bbci.co.uk/sport/tennis/rss.xml": {
   "name": "BBC Sport",
@@ -81,7 +81,7 @@
   "name": "Medical Xpress",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://news.mongabay.com/feed/": {
   "name": "Mongabay",
@@ -93,19 +93,19 @@
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://phys.org/rss-feed/space-news/": {
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://physicsworld.com/feed/": {
   "name": "Physics World",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://retractionwatch.com/feed/": {
   "name": "Retraction Watch",
@@ -117,7 +117,7 @@
   "name": "Science-Based Medicine",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://spectrum.ieee.org/feeds/feed.rss": {
   "name": "IEEE Spectrum",
@@ -141,13 +141,13 @@
   "name": "NASA",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.nature.com/nm.rss": {
   "name": "Nature Medicine",
@@ -159,13 +159,13 @@
   "name": "Quanta Magazine",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-14"
+  "newest": "2026-12-16"
  },
  "https://www.quantamagazine.org/physics/feed/": {
   "name": "Quanta Magazine",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-09"
+  "newest": "2026-12-16"
  },
  "https://www.science.org/blogs/pipeline/feed": {
   "name": "In the Pipeline (Derek Lowe)",
@@ -177,7 +177,7 @@
   "name": "Science",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-17"
  },
  "https://www.sensible-med.com/feed": {
   "name": "Sensible Medicine",
@@ -189,7 +189,7 @@
   "name": "Sky Sports",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-14"
+  "newest": "2026-12-16"
  },
  "https://www.smithsonianmag.com/rss/science-nature/": {
   "name": "Smithsonian",
@@ -207,7 +207,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.theguardian.com/science/space/rss": {
   "name": "The Guardian",
@@ -219,7 +219,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.theguardian.com/sport/tennis/rss": {
   "name": "The Guardian",
@@ -243,18 +243,18 @@
   "name": "The Transmitter",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
   "fails": 0,
   "last_ok": "2026-12-16",
-  "newest": "2026-12-15"
+  "newest": "2026-12-16"
  }
 }
