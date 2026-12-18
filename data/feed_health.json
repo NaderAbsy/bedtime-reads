@@ -135,7 +135,7 @@
   "name": "ESA",
   "fails": 0,
   "last_ok": "2026-12-18",
-  "newest": "2026-12-14"
+  "newest": "2026-12-18"
  },
  "https://www.nasa.gov/feeds/iotd-feed/": {
   "name": "NASA",
@@ -159,13 +159,13 @@
   "name": "Quanta Magazine",
   "fails": 0,
   "last_ok": "2026-12-18",
-  "newest": "2026-12-16"
+  "newest": "2026-12-18"
  },
  "https://www.quantamagazine.org/physics/feed/": {
   "name": "Quanta Magazine",
   "fails": 0,
   "last_ok": "2026-12-18",
-  "newest": "2026-12-16"
+  "newest": "2026-12-18"
  },
  "https://www.science.org/blogs/pipeline/feed": {
   "name": "In the Pipeline (Derek Lowe)",
@@ -249,12 +249,12 @@
   "name": "Ubitennis",
   "fails": 0,
   "last_ok": "2026-12-18",
-  "newest": "2026-12-17"
+  "newest": "2026-12-18"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
   "fails": 0,
   "last_ok": "2026-12-18",
-  "newest": "2026-12-17"
+  "newest": "2026-12-18"
  }
 }
