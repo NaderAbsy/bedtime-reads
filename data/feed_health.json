@@ -247,9 +247,10 @@
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-19",
-  "newest": "2026-12-18"
+  "newest": "2026-12-18",
+  "last_error": "URLError: <urlopen error timed out>"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
