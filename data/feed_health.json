@@ -27,7 +27,7 @@
   "name": "Ars Technica",
   "fails": 0,
   "last_ok": "2026-12-21",
-  "newest": "2026-12-20"
+  "newest": "2026-12-21"
  },
  "https://feeds.arstechnica.com/arstechnica/technology-lab": {
   "name": "Ars Technica",
@@ -237,7 +237,7 @@
   "name": "eClinicalMedicine",
   "fails": 0,
   "last_ok": "2026-12-21",
-  "newest": "2026-12-19"
+  "newest": "2026-12-21"
  },
  "https://www.thetransmitter.org/feed/": {
   "name": "The Transmitter",
