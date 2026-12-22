@@ -67,9 +67,10 @@
  },
  "https://journals.plos.org/plosmedicine/feed/atom": {
   "name": "PLOS Medicine",
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-22",
-  "newest": "2026-12-18"
+  "newest": "2026-12-18",
+  "last_error": "HTTPError: HTTP Error 502: Bad Gateway"
  },
  "https://knowablemagazine.org/rss": {
   "name": "Knowable Magazine",
@@ -141,7 +142,7 @@
   "name": "NASA",
   "fails": 0,
   "last_ok": "2026-12-22",
-  "newest": "2026-12-21"
+  "newest": "2026-12-22"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
@@ -183,7 +184,7 @@
   "name": "Science News",
   "fails": 0,
   "last_ok": "2026-12-22",
-  "newest": "2026-12-18"
+  "newest": "2026-12-22"
  },
  "https://www.sensible-med.com/feed": {
   "name": "Sensible Medicine",
