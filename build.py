@@ -32,6 +32,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).parent
 SITE = ROOT / "site"
+SEARCH = SITE / "search.json"   # every story of the last couple of months, for the page's Search panel
 ARCHIVE = SITE / "archive"
 HISTORY = ROOT / "data" / "history.json"
 HEALTH = ROOT / "data" / "feed_health.json"
@@ -56,16 +57,35 @@ SKIP_TITLE = re.compile(
 SKIP_NOTICE = re.compile(
     r"^(time off|on vacation|vacation|out of (the )?office|programming note|housekeeping|blog note|site news|"
     r"a? ?note to readers|open thread|posting (note|schedule)|schedule change|back soon|holiday break|"
-    r"announcement|correction|corrigendum|erratum|errors? in (the )?\w+|incorrect \w+|missing (\w+ ){1,3}in\b|retraction( note)?|expression of concern|withdrawn?|"
+    r"announcement|((author|publisher|editorial)s?['’]?s? )?(correction|corrigendum|erratum|addendum|retraction( note)?|expression of concern)|"
+    r"errors? in (the )?\w+|incorrect \w+|missing (\w+ ){1,3}in\b|withdrawn?|matters arising|"
     r"weekend reads|this (week|fortnight|month) in\b|lecture \d+|podcast|episode \d+|webinar)\b",
     re.I,
 )
+# Letters pages: a reply to someone else's letter means nothing without the letter.
+SKIP_LETTER = re.compile(r"\bauthors?['’]?s? (reply|response)\s*$|^reply to\b|\|\s*(brief )?letters?\s*$", re.I)
 SKIP_NOTICE_TEXT = re.compile(
     r"posting will resume|i'?ll be (away|off|taking)|taking (the rest of )?(this|next) week off|"
     r"(be )?back (on|next) (monday|tuesday|wednesday|thursday|friday|week)|i'?m on vacation|out of the office",
     re.I,
 )
 MIN_WORDS = 150  # anything shorter isn't worth a bedtime read
+
+# Subjects a feed can be held to with "title_topic" in sources.json. "wildlife" = living things and wild places,
+# which keeps weather, energy and politics from general environment feeds out of the Nature section.
+TOPICS = {"wildlife": r"""(?x)\b(
+    animals?|wildlife|species|creatures?|mammals?|birds?|birdsong|songbirds?|seabirds?|raptors?|fish(es)?|sharks?|rays?|whales?|dolphins?|orcas?|
+    seals?|sea\ lions?|otters?|octopus(es)?|squids?|jellyfish|corals?|reefs?|insects?|bees?|bumblebees?|wasps?|ants?|butterfl(y|ies)|moths?|
+    beetles?|fl(y|ies)|flycatchers?|mosquito(es)?|spiders?|snails?|worms?|sandworms?|frogs?|toads?|newts?|salamanders?|amphibians?|reptiles?|
+    snakes?|lizards?|geckos?|turtles?|tortoises?|crocodiles?|dinosaurs?|fossils?|mammoths?|bears?|wol(f|ves)|fox(es)?|lions?|tigers?|leopards?|
+    jaguars?|cougars?|cats?|dogs?|elephants?|rhinos?|giraffes?|hippos?|apes?|gorillas?|chimps?|chimpanzees?|bonobos?|orangutans?|monkeys?|
+    lemurs?|bats?|rats?|mouse|mice|shrews?|squirrels?|beavers?|hedgehogs?|badgers?|rabbits?|hares?|deer|reindeer|elk|moose|bison|horses?|
+    kangaroos?|wallab(y|ies)|koalas?|pangolins?|penguins?|owls?|eagles?|hawks?|falcons?|vultures?|parrots?|macaws?|crows?|ravens?|jackdaws?|
+    robins?|puffins?|pigeons?|ducks?|geese|swans?|flamingos?|cranes?|storks?|hummingbirds?|salmon|eels?|trout|tuna|oysters?|crabs?|lobsters?|
+    (?<!power\ )(?<!treatment\ )(?<!chemical\ )plants?|carnivorous|trees?|forests?|woodlands?|rainforests?|mangroves?|flowers?|orchids?|seeds?|moss(es)?|fung(i|us)|mushrooms?|kelp|seagrass|
+    grasslands?|savannas?|wetlands?|peatlands?|biodiversity|ecosystems?|habitats?|rewilding|nature\ reserves?|extinct(ion)?|endangered|
+    migration|predators?|prey|pollinators?|poach(ing|ers?)|jurassic|cretaceous
+    )\b"""}
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -245,9 +265,14 @@ def parse_feed(raw, feed):
         if re.match(r"^New England Journal of Medicine[^.]*\.[^.]*\.?$", summary):
             summary = ""
         title, _ = strip_html(title)
+        if re.match(r"\[(correspondence|corrigendum|erratum|retraction)", title, re.I):
+            continue  # The Lancet labels its item types; letters to the editor aren't articles
         title = re.sub(r"^\[[^\]]{1,30}\]\s*", "", title)  # "[Comment] ..." -> "..." (The Lancet)
-        if not title or not link or SKIP_TITLE.search(title) or SKIP_NOTICE.search(title):
+        if not title or not link or SKIP_TITLE.search(title) or SKIP_NOTICE.search(title) \
+                or SKIP_LETTER.search(title):
             continue
+        if feed.get("title_topic") and not re.search(TOPICS[feed["title_topic"]], title, re.I):
+            continue  # a general feed in a section about one subject: the headline has to be about it
         if feed.get("journal") and feed["name"].lower() in title.lower():
             continue  # a journal's editorial about itself
         if SKIP_NOTICE_TEXT.search(summary[:400]):
@@ -344,7 +369,7 @@ class Seen:
         self.titles.append(item["words"])
 
 
-def pick(items, count, max_age_days, seen, shown_before, now, shown_today=frozenset()):
+def pick(items, count, max_age_days, seen, shown_before, now, shown_today=frozenset(), rested=frozenset()):
     """Choose a section's candidates: new to the reader first, varied across sources, nothing already on the page."""
     dated = [i for i in items if i["date"]]
     age = lambda i: now - i["date"]
@@ -356,6 +381,8 @@ def pick(items, count, max_age_days, seen, shown_before, now, shown_today=frozen
         [i for i in dated if is_new(i) and age(i) <= limit(i)],
         # A quiet day: reach further back for something not seen before repeating anything.
         [i for i in dated if is_new(i) and age(i) <= limit(i, 3)],
+        # Repeats: first those not on the page for a while, so the same ones don't come back two nights running.
+        [i for i in dated if i["key"] in rested and age(i) <= limit(i, 3)],
         [i for i in dated if age(i) <= limit(i)],
         dated,
     ]
@@ -791,9 +818,11 @@ def render(cfg, edition, built, potd, picks, sections, editions, base, is_archiv
         # Only a real photo gets the big lead spot; a chart or figure stays a small thumbnail.
         cards = "".join(render_story(i, "lead" if n == 0 and i["image"] and i["lead_ok"] else "")
                         for n, i in enumerate(stories))
+        weekend = s.get("weekend_count") and edition.weekday() in cfg.get("weekend_days", [])
+        note = '\n      <p class="section-note">More for the weekend: new ones, and good ones from recent weeks you may have missed.</p>' if weekend else ""
         body += f"""
     <section class="section" id="{slug(s["name"])}" data-sec="{slug(s["name"])}" data-name="{esc(s["name"])}">
-      {section_head(s["name"], slug(s["name"]))}
+      {section_head(s["name"], slug(s["name"]))}{note}
       <div class="stories">{cards}
       </div>
     </section>"""
@@ -809,7 +838,7 @@ def render(cfg, edition, built, potd, picks, sections, editions, base, is_archiv
     for key, val in {
         "{{TITLE}}": esc(cfg.get("title", "Bedtime Reads")),
         "{{BASE}}": base,
-        "{{EDITION}}": long_date(edition),
+        "{{EDITION}}": long_date(edition) + (" · Weekend edition" if edition.weekday() in cfg.get("weekend_days", []) else ""),
         "{{BANNER}}": banner,
         "{{BUILT}}": built,
         "{{EDITION_ISO}}": edition.isoformat(),
@@ -849,6 +878,26 @@ def refresh_archive_nights(editions, latest):
             page = re.sub(r'(<p class="goodnight">.*?</p>)', lambda m: m.group(1) + "\n      " + row, page, count=1, flags=re.S)
         page = page.replace(OLD_NIGHTS_CSS, NEW_NIGHTS_CSS)  # editions built before the highlighted button
         f.write_text(page, encoding="utf-8")
+
+
+# ---------- search ----------
+
+def update_search(shown, edition, keep_days):
+    """Add tonight's stories to the list the Search panel looks through. shown: [(section, story)].
+
+    One story per line, each kept under the first night it appeared. A rebuild replaces that night's entries."""
+    old = json.loads(SEARCH.read_text(encoding="utf-8")) if SEARCH.exists() else []
+    today, cutoff = edition.isoformat(), (edition - timedelta(days=keep_days)).isoformat()
+    kept = [x for x in old if cutoff <= x["n"] < today]
+    have = {x["k"] for x in kept}
+    for section, i in shown:
+        if i["key"] not in have:
+            have.add(i["key"])
+            kept.append({"n": today, "k": i["key"], "l": i["link"], "t": i["title"], "s": i["source"],
+                         "c": section, "d": (i["summary"] or "")[:200]})
+    kept.sort(key=lambda x: x["n"], reverse=True)
+    SEARCH.write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in kept) + "\n]\n", encoding="utf-8")
+    return len(kept)
 
 
 # ---------- source health ----------
@@ -918,6 +967,13 @@ def main():
     edition = (now.astimezone(tz) - timedelta(hours=cfg.get("edition_rollover_hours", 6))).date()
 
     sections_cfg = cfg["sections"]
+    # Weekend edition (Friday and Saturday in Jordan): sections with "weekend_count" show more, right after the picks.
+    weekend = edition.weekday() in cfg.get("weekend_days", [])
+    if weekend:
+        for s in sections_cfg:
+            if s.get("weekend_count"):
+                s["count"] = s["weekend_count"]
+                s["max_age_days"] = s.get("weekend_max_age_days", s.get("max_age_days", 4))
     if not cfg.get("include_new_scientist", True):
         for s in sections_cfg:
             s["feeds"] = [f for f in s["feeds"] if not f.get("subscriber")]
@@ -941,13 +997,14 @@ def main():
     history = json.loads(HISTORY.read_text()) if HISTORY.exists() else {}
     shown_before = {k for k, d in history.items() if d < edition.isoformat()}
     shown_today = {k for k, d in history.items() if d == edition.isoformat()}
+    rested = {k for k, d in history.items() if d < (edition - timedelta(days=6)).isoformat()}
 
     seen, sections, locked, thin_total = Seen(), [], 0, 0
     for s in sections_cfg:
         items = [i for f in s["feeds"] for i in results[id(f)][0]]
         count = s.get("count", 4)
         # Take spares, so stories dropped for being behind a sign-up wall can be replaced.
-        candidates = pick(items, count * 2 + 2, s.get("max_age_days", 4), seen, shown_before, now, shown_today)
+        candidates = pick(items, count * 2 + 2, s.get("max_age_days", 4), seen, shown_before, now, shown_today, rested)
         stories, n_locked, n_thin = finish(candidates, count)
         thin_total += n_thin
         for i in stories:
@@ -966,15 +1023,21 @@ def main():
                 stories.remove(best)
                 picks.append((name, best))
 
+    if weekend:  # after choosing, so moving a section up doesn't change which one gets a shared story
+        sections.sort(key=lambda x: not x[0].get("weekend_count"))
+
     shown = [i for _, i in picks] + [i for _, stories in sections for i in stories]
     enrich(shown)
 
     for i in shown:
-        history.setdefault(i["key"], edition.isoformat())
+        history[i["key"]] = edition.isoformat()  # the last night it was shown
     cutoff = (edition - timedelta(days=cfg.get("history_days", 30))).isoformat()
     history = {k: d for k, d in sorted(history.items()) if d >= cutoff}
     HISTORY.parent.mkdir(exist_ok=True)
     HISTORY.write_text(json.dumps(history, indent=0, sort_keys=True) + "\n")
+
+    searchable = update_search(picks + [(s["name"], i) for s, stories in sections for i in stories],
+                               edition, cfg.get("search_days", 60))
 
     # Previous nights: keep a week or so of editions.
     ARCHIVE.mkdir(parents=True, exist_ok=True)
@@ -1018,6 +1081,7 @@ def main():
     for s, stories in sections:
         new = sum(1 for i in stories if i["key"] not in shown_before)
         print(f"{s['name']:<20} {len(stories)} stories, {new} new  ({', '.join(sorted({i['source'] for i in stories}))})")
+    print(f"Search covers {searchable} stories{'; weekend edition' if weekend else ''}")
     print(f"Skipped {locked} stories that need a sign-up or subscription, and {thin_total} too short to be a real read")
     timed = sum(1 for i in shown if i["minutes"])
     print(f"Reading times found for {timed} of {len(shown)} stories")

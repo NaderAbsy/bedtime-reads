@@ -125,6 +125,13 @@
     font: 600 13px/1 var(--sans); color: var(--bg); background: var(--accent); border-radius: 18px;
     padding: 10px 16px; display: inline-flex; align-items: center; min-height: 36px;
   }
+  .controls .icon-btn { display: inline-grid; place-items: center; }
+  .search-box {
+    width: 100%; font: 500 17px/1.2 var(--sans); color: var(--ink); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 12px; padding: 13px 14px; margin: 6px 0 0; -webkit-appearance: none; appearance: none;
+  }
+  .search-box::placeholder { color: var(--ink-faint); opacity: 1; }
+  .search-status { font: 600 13px/1.4 var(--sans); color: var(--accent); margin: 18px 0 0; min-height: 1.4em; }
   .saved-empty { text-align: center; padding: 48px 12px; color: var(--ink-soft); }
   .saved-empty .big { font-size: 1.15em; color: var(--ink); font-style: italic; margin: 0 0 8px; }
   .saved-empty p { margin: 0 auto; max-width: 30ch; }
@@ -252,6 +259,7 @@
     font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
     margin: 0 0 6px; display: flex; align-items: center; gap: 14px;
   }
+  .section-note { margin: 2px 0 0; color: var(--ink-soft); font-size: .88em; font-style: italic; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
   /* A story: the title link stretches over the whole card; the Save button sits above it. */
@@ -387,6 +395,7 @@
         </div>
         <div class="controls">
           <button id="saved-open" class="saved-open" type="button" aria-haspopup="dialog">Saved <span class="count" id="saved-count">0</span></button>
+          <button id="search-open" class="icon-btn" type="button" aria-haspopup="dialog" aria-label="Search saved and past stories"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
           <button id="smaller" type="button" aria-label="Smaller text">A−</button>
           <button id="bigger" type="button" aria-label="Bigger text">A+</button>
           <button id="theme" type="button" aria-label="Switch between night and paper colours">☾</button>
@@ -411,6 +420,7 @@
         <p>A short, fresh selection of science, medicine, space, nature and tennis, ready by early evening every day.</p>
         <ul>
           <li><strong>Save for later</strong> keeps a story under <strong>Saved</strong> at the top until you tap Done.</li>
+          <li>The <strong>magnifying glass</strong> at the top finds a saved or past story again.</li>
           <li><strong>Share</strong> sends a story to someone else.</li>
           <li><strong>Hide</strong> a section you don’t want, or tap <strong>Arrange</strong> to reorder them.</li>
           <li>On an iPhone or iPad, tap Share in Safari, then <strong>Add to Home Screen</strong>. Pull down to refresh.</li>
@@ -444,6 +454,20 @@
         <p class="big">Nothing saved yet.</p>
         <p>Tap <strong>Save for later</strong> on any story and it will wait here, through the daily updates, until you’ve read it.</p>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="search-panel" class="sheet" aria-labelledby="search-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="search-title">Search</h2>
+        <button type="button" class="panel-close" id="search-close" aria-label="Close search">✕</button>
+      </div>
+      <p class="panel-note">Looks through your saved and opened stories, and everything from the last two months.</p>
+      <input type="search" class="search-box" id="search-box" aria-label="Search stories" placeholder="A word from the headline or topic"
+        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <p class="search-status" id="search-status" role="status"></p>
+      <ul class="saved-items" id="search-items"></ul>
     </div>
   </dialog>
 
@@ -650,6 +674,73 @@
   openBtn.onclick = openSaved;
   document.getElementById("saved-close").onclick = function () { closeSheet(panel); };
 
+  // ---- Search: saved and opened stories on this device, plus every story of the last two months ----
+  (function () {
+    var dlg = document.getElementById("search-panel"), box = document.getElementById("search-box");
+    var list = document.getElementById("search-items"), status = document.getElementById("search-status");
+    var past = null, failed = false, LIMIT = 40;
+    function plain(s) {
+      s = (s || "").toLowerCase().replace(/[’‘]/g, "'");
+      return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
+    }
+    function fetchPast() {
+      if (past) return;
+      var base = document.getElementById("built").dataset.live === "1" ? "" : "../";
+      fetch(base + "search.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (x) { past = x; failed = false; draw(); })
+        .catch(function () { failed = true; draw(); });
+    }
+    // One entry per story, however many places it is found in.
+    function everything() {
+      var by = {}, out = [];
+      function add(x, more) {
+        var e = by[x.k];
+        if (!e) { e = by[x.k] = { k: x.k, l: x.l, t: x.t, s: x.s, d: x.d || "", c: x.c || "", n: x.n || "", at: 0 }; out.push(e); }
+        Object.keys(more).forEach(function (key) { e[key] = more[key]; });
+      }
+      (past || []).forEach(function (x) { add(x, {}); });
+      load("br-opened").forEach(function (x) { add(x, { opened: true, at: x.at }); });
+      load("br-saved").forEach(function (x) { add(x, { saved: true, at: x.at }); });
+      return out;
+    }
+    function when(e) { return e.n ? new Date(e.n + "T12:00:00").getTime() : e.at; }
+    function draw() {
+      var words = plain(box.value).split(/\s+/).filter(Boolean), found;
+      list.textContent = "";
+      if (!words.length) {
+        found = everything().filter(function (e) { return e.opened; }).sort(function (a, b) { return b.at - a.at; }).slice(0, 10);
+        status.textContent = found.length ? "Recently opened" : "";
+      } else {
+        found = everything().filter(function (e) {
+          var title = plain(e.t), all = title + " " + plain(e.s + " " + e.c + " " + e.d);
+          e.top = words.every(function (w) { return title.indexOf(w) >= 0; });
+          return words.every(function (w) { return all.indexOf(w) >= 0; });
+        }).sort(function (a, b) { return (b.top - a.top) || (when(b) - when(a)); });
+        status.textContent = !found.length ? (past || failed ? "Nothing found. Try a shorter or different word." : "Searching…")
+          : found.length > LIMIT ? "Showing the first " + LIMIT + " of " + found.length
+          : found.length + (found.length === 1 ? " story" : " stories");
+      }
+      if (failed) status.textContent += (status.textContent ? " " : "") + "(Past stories couldn’t be loaded, so this is only what’s on this device.)";
+      found.slice(0, LIMIT).forEach(function (e) {
+        var li = document.createElement("li"); li.className = "saved-item";
+        var div = document.createElement("div"); div.className = "row";
+        var a = document.createElement("a");
+        a.href = e.l; a.target = "_blank"; a.rel = "noopener"; a.textContent = e.t; a.dataset.k = e.k; a.dataset.s = e.s;
+        var meta = document.createElement("span"); meta.className = "meta-line";
+        meta.textContent = [e.s, new Date(when(e)).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""),
+          e.saved ? "Saved" : e.opened ? "Opened" : ""].filter(Boolean).join(" · ");
+        div.appendChild(a); div.appendChild(meta);
+        if (e.d) { var p = document.createElement("p"); p.textContent = e.d; div.appendChild(p); }
+        li.appendChild(div); list.appendChild(li);
+      });
+    }
+    document.getElementById("search-open").onclick = function () { fetchPast(); draw(); openSheet(dlg); box.focus(); };
+    document.getElementById("search-close").onclick = function () { closeSheet(dlg); };
+    box.addEventListener("input", draw);
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") box.blur(); });  // puts the keyboard away
+  })();
+
   // ---- small toast with one action (View / Undo) ----
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function toast(text, actionLabel, action) {
@@ -690,7 +781,8 @@
     else if (a.dataset.k) item = { k: a.dataset.k, l: a.href, t: a.dataset.t || a.textContent, s: a.dataset.s || "", at: Date.now() };
     if (!item) return;
     var opened = load("br-opened").filter(function (x) { return x.k !== item.k; });
-    store("br-opened", [item].concat(opened).slice(0, 12));
+    item.i = "";                                             // pictures aren't needed here
+    store("br-opened", [item].concat(opened).slice(0, 200));  // Search looks through these
   });
 
   // ---- Arrange sections: hide and reorder, remembered on this device ----

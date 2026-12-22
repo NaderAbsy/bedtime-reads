@@ -10,6 +10,8 @@
   "include_new_scientist": false,
   "archive_days": 7,
   "history_days": 30,
+  "search_days": 60,
+  "weekend_days": [4, 5],
   "picture_of_the_day": "https://www.nasa.gov/feeds/iotd-feed/",
   "picks": [
     "Long Read",
@@ -203,6 +205,8 @@
     {
       "name": "Long Read",
       "count": 4,
+      "weekend_count": 8,
+      "weekend_max_age_days": 21,
       "max_age_days": 10,
       "feeds": [
         {
@@ -275,8 +279,13 @@
           "subscriber": true
         },
         {
+          "name": "Science News",
+          "url": "https://www.sciencenews.org/topic/animals/feed"
+        },
+        {
           "name": "Mongabay",
-          "url": "https://news.mongabay.com/feed/"
+          "url": "https://news.mongabay.com/feed/",
+          "title_topic": "wildlife"
         },
         {
           "name": "The Guardian",
@@ -284,11 +293,13 @@
         },
         {
           "name": "Smithsonian",
-          "url": "https://www.smithsonianmag.com/rss/science-nature/"
+          "url": "https://www.smithsonianmag.com/rss/science-nature/",
+          "title_topic": "wildlife"
         },
         {
           "name": "BBC",
-          "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+          "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+          "title_topic": "wildlife"
         }
       ]
     },

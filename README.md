@@ -16,7 +16,9 @@ Live at **https://naderabsy.github.io/bedtime-reads/**
 | `template.html` | The page design (night + paper themes, text size, Save for later, Continue reading). |
 | `data/feed_health.json` | How each source did on recent nights (consecutive failures, newest story). |
 | `data/source_problems.md` | Exists only while a source needs attention; the workflow turns it into a GitHub issue. |
-| `data/history.json` | Stories already shown on earlier nights, so each new edition leads with new ones. Kept for 30 days. |
+| `data/history.json` | Stories already shown, with the last night each appeared, so each new edition leads with new ones. Kept for 30 days. |
+| `site/search.json` | Every story of the last 60 nights (`search_days`), for the Search panel. |
+| `docs/timer-setup.md` | How to start the build on time with a free outside timer. |
 | `site/` | The built page, plus `site/archive/` with the last 7 nights. |
 | `static/icon.png` | Home-screen icon. |
 | `make_preview.py` | Makes a self-contained snapshot with images embedded (macOS only; for sharing a preview). |
@@ -25,10 +27,11 @@ Live at **https://naderabsy.github.io/bedtime-reads/**
 ## How tonight's stories are chosen
 
 - **New first.** Anything shown on an earlier night is skipped unless a section would otherwise be
-  empty. Rebuilding on the same day keeps the same stories.
+  short. When it has to repeat, it prefers stories that haven't been on the page for a week. Rebuilding on the
+  same day keeps the same stories.
 - **Varied.** At most two stories per source in a section.
 - **Only real reads.** Blog housekeeping ("Time off", "On vacation"), journal corrections and retraction
-  notices, link round-ups ("Weekend reads"), podcast and lecture posts are dropped, as is anything under
+  notices (including "Author Correction" and "Editorial Expression of Concern"), letters and authors' replies, link round-ups ("Weekend reads"), podcast and lecture posts are dropped, as is anything under
   150 words where the length can be measured reliably.
 - **No double coverage.** When two outlets report the same news under different headlines, only one
   is shown (headlines are compared by their meaningful words; study-design terms like "randomized
@@ -40,6 +43,12 @@ Live at **https://naderabsy.github.io/bedtime-reads/**
   the publisher marks it as subscriber-only (`isAccessibleForFree: false`), then fills the gap with
   the next story. Sources that need an account (New Scientist, STAT, MedPage Today, NEJM, The Lancet,
   The BMJ, MIT Technology Review, Nautilus) are left out.
+- **The Nature section stays on nature.** Feeds marked `"title_topic": "wildlife"` in `sources.json` (BBC,
+  Mongabay, Smithsonian) only contribute stories whose headline names an animal, plant or wild place. The word
+  list is `TOPICS` in `build.py`. Science News's animal stories were added to keep the section full.
+- **Weekend edition:** on Friday and Saturday (`weekend_days`, Monday is 0) the Long Read section shows eight
+  stories instead of four, reaches back three weeks for them, and moves up to sit right after the picks. The sources publish only about
+  two new long reads a night, so several weekend ones are repeats from recent weeks (the section says so).
 - **Tonight's picks** takes the top story from Long Read, From the Journals and Space & Stars and
   puts them at the top (they aren't repeated further down).
 - **Pictures:** a story the feed gives no picture for borrows its article's own preview image, unless that
@@ -101,13 +110,16 @@ Then open `site/index.html` in a browser. Running it locally also updates `data/
 
 ## Schedule
 
-It rebuilds every morning at 10:23 Amman time, with a backup run at 12:53. GitHub starts scheduled runs
-late: measured over 54 runs in October and November 2026, the median delay was 3.9 hours and the worst was
-8, and builds scheduled for the afternoon were landing between 20:00 and 23:30. Scheduling in the morning
-means even an 8-hour delay still finishes before the evening. A second run on the same day keeps the
-stories the first one chose, and a run that starts after midnight still counts as the previous day's
-edition, so no date is ever skipped. To change the times, edit the `cron` lines in
-`.github/workflows/daily.yml` (they're in UTC; Amman is UTC+3). Don't schedule earlier than 03:00 UTC.
+GitHub's own timer is set for 10:23 Amman time, with a backup at 12:53, but GitHub starts timed runs late, and
+it got worse: from 17 November to 21 December 2026, 10 of 35 editions arrived after 22:00 and two dates
+(1 and 14 December) got none. Builds started from outside begin within seconds, so an outside timer at 17:00 is
+the fix: see [docs/timer-setup.md](docs/timer-setup.md). GitHub's timer then stays as the backup.
+
+A second run on the same day keeps the stories the first one chose, and a run that starts after midnight (until
+06:00) still counts as the previous day's edition. If publishing fails, the workflow waits and tries again, up
+to three times: GitHub sometimes can't find the page it was handed a second earlier (9 of 68 runs).
+To change the backup times, edit the `cron` lines in `.github/workflows/daily.yml` (they're in UTC; Amman is
+UTC+3). Don't schedule earlier than 03:00 UTC.
 For a manual refresh: **Actions** tab → *Build tonight's page* → **Run workflow**.
 
 If an edition is late or a build fails, readers are told: after 20:00 in Amman with no edition for the day
@@ -128,6 +140,9 @@ for home-screen apps, so the page does).
   A– / A+) shows how many are waiting and opens the list. Each saved story has **Read** and **Done**;
   Done removes it, with **Undo** for a few seconds in case of a slip. Saved reads stay through the daily
   updates until the reader taps Done. The link `…/bedtime-reads/#saved` opens the list directly.
+- **Search** (the magnifying glass at the top) looks through this device's saved and opened stories and every
+  story of the last 60 nights, by headline, summary, source or section. Before anything is typed it lists the
+  ten stories opened most recently.
 - **Hide or reorder sections:** each section has a **Hide** button (with Undo), and **Arrange** at the
   end of the section buttons opens a list to show, hide and move sections up or down. Remembered on the device.
 - **New** tags mark stories this device hasn't had on screen before. A story counts as seen after it has
