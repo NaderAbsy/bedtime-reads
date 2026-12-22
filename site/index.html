@@ -125,6 +125,13 @@
     font: 600 13px/1 var(--sans); color: var(--bg); background: var(--accent); border-radius: 18px;
     padding: 10px 16px; display: inline-flex; align-items: center; min-height: 36px;
   }
+  .controls .icon-btn { display: inline-grid; place-items: center; }
+  .search-box {
+    width: 100%; font: 500 17px/1.2 var(--sans); color: var(--ink); background: var(--bg-raised);
+    border: 1px solid var(--rule); border-radius: 12px; padding: 13px 14px; margin: 6px 0 0; -webkit-appearance: none; appearance: none;
+  }
+  .search-box::placeholder { color: var(--ink-faint); opacity: 1; }
+  .search-status { font: 600 13px/1.4 var(--sans); color: var(--accent); margin: 18px 0 0; min-height: 1.4em; }
   .saved-empty { text-align: center; padding: 48px 12px; color: var(--ink-soft); }
   .saved-empty .big { font-size: 1.15em; color: var(--ink); font-style: italic; margin: 0 0 8px; }
   .saved-empty p { margin: 0 auto; max-width: 30ch; }
@@ -252,6 +259,7 @@
     font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
     margin: 0 0 6px; display: flex; align-items: center; gap: 14px;
   }
+  .section-note { margin: 2px 0 0; color: var(--ink-soft); font-size: .88em; font-style: italic; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
   /* A story: the title link stretches over the whole card; the Save button sits above it. */
@@ -381,12 +389,13 @@
       <p class="banner stale" id="stale" role="status" hidden></p>
       <div class="top">
         <div>
-          <p class="date">Monday 21 December</p>
+          <p class="date">Tuesday 22 December</p>
           <h1>Bedtime Reads</h1>
           <p class="greeting" id="greeting">A few good things to read before sleep.</p>
         </div>
         <div class="controls">
           <button id="saved-open" class="saved-open" type="button" aria-haspopup="dialog">Saved <span class="count" id="saved-count">0</span></button>
+          <button id="search-open" class="icon-btn" type="button" aria-haspopup="dialog" aria-label="Search saved and past stories"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
           <button id="smaller" type="button" aria-label="Smaller text">A−</button>
           <button id="bigger" type="button" aria-label="Bigger text">A+</button>
           <button id="theme" type="button" aria-label="Switch between night and paper colours">☾</button>
@@ -411,6 +420,7 @@
         <p>A short, fresh selection of science, medicine, space, nature and tennis, ready by early evening every day.</p>
         <ul>
           <li><strong>Save for later</strong> keeps a story under <strong>Saved</strong> at the top until you tap Done.</li>
+          <li>The <strong>magnifying glass</strong> at the top finds a saved or past story again.</li>
           <li><strong>Share</strong> sends a story to someone else.</li>
           <li><strong>Hide</strong> a section you don’t want, or tap <strong>Arrange</strong> to reorder them.</li>
           <li>On an iPhone or iPad, tap Share in Safari, then <strong>Add to Home Screen</strong>. Pull down to refresh.</li>
@@ -421,13 +431,13 @@
       </section>
       
     <section class="potd">
-      <a href="https://www.nasa.gov/image-detail/iss075e0311075/" target="_blank" rel="noopener">
-        <img src="https://www.nasa.gov/wp-content/uploads/2026/12/iss075e0311075orig.jpg?w=1600" alt="Space Station Festivities" decoding="async">
+      <a href="https://www.nasa.gov/image-detail/spacex-super-heavy-booster-24-transport-at-kennedy/" target="_blank" rel="noopener">
+        <img src="https://www.nasa.gov/wp-content/uploads/2026/12/nhq20261217-admin-0004orig.jpg?w=1600" alt="SpaceX Super Heavy Booster Heads to Launch Pad" decoding="async">
       </a>
       <div class="potd-text">
         <div class="eyebrow">Tonight’s picture · NASA Image of the Day</div>
-        <h2>Space Station Festivities</h2>
-        <p>Four Expedition 75 flight engineers pose for a festive holiday portrait aboard the International Space Station&#x27;s Unity module.</p>
+        <h2>SpaceX Super Heavy Booster Heads to Launch Pad</h2>
+        <p>SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida.</p>
       </div>
     </section>
     <section class="section sky" id="tonights-sky" data-sec="tonights-sky" data-name="Tonight’s sky over Amman">
@@ -435,51 +445,51 @@
       <div class="sky-grid">
         <div class="sky-weather rating-good">
           <div class="sky-label">Stargazing outlook</div>
-          <strong>Clear skies tonight</strong><span>A bright moon will wash out fainter stars.</span>
-          <div class="cloud-row" aria-label="Cloud cover by hour"><span class="cloud-chip" style="--c:25"><b>20:00</b>25%<span> cloud</span></span><span class="cloud-chip" style="--c:45"><b>21:00</b>45%<span> cloud</span></span><span class="cloud-chip" style="--c:0"><b>22:00</b>0%<span> cloud</span></span><span class="cloud-chip" style="--c:0"><b>23:00</b>0%<span> cloud</span></span><span class="cloud-chip" style="--c:0"><b>00:00</b>0%<span> cloud</span></span></div>
+          <strong>Mostly clear, with some cloud</strong><span>A bright moon will wash out fainter stars.</span>
+          <div class="cloud-row" aria-label="Cloud cover by hour"><span class="cloud-chip" style="--c:44"><b>20:00</b>44%<span> cloud</span></span><span class="cloud-chip" style="--c:37"><b>21:00</b>37%<span> cloud</span></span><span class="cloud-chip" style="--c:32"><b>22:00</b>32%<span> cloud</span></span><span class="cloud-chip" style="--c:31"><b>23:00</b>31%<span> cloud</span></span><span class="cloud-chip" style="--c:11"><b>00:00</b>11%<span> cloud</span></span></div>
         </div>
-        <div class="sky-moon"><svg class="moon" viewBox="-34 -34 68 68" role="img" aria-label="92% of the moon lit"><circle r="30" class="moon-dark"/><path d="M0,-30 A30,30 0 0 1 0,30 A25.18,30 0 0 1 0,-30 Z" class="moon-lit"/></svg>
-          <div><div class="sky-label">Moon</div><strong>Waxing gibbous</strong><span>92% lit · sets 05:38 · in the east at 21:00</span></div>
-        </div><div class="sky-items"><div class="sky-item"><div class="sky-label">Sun</div><p>Sunset 17:36 · fully dark from 19:03</p></div><div class="sky-item"><div class="sky-label">Planets to see</div><ul><li><strong>Mars</strong> bright, in the east, low (12°) at 23:45</li><li><strong>Jupiter</strong> very bright, in the east, low (13°) at 23:00</li><li><strong>Saturn</strong> easy to see, in the south-west, high (49°) at 21:00</li></ul></div><div class="sky-item"><div class="sky-label">Space station</div><p>No visible passes this week.</p></div><div class="sky-item"><div class="sky-label">Meteors</div><ul><li><strong>Ursids</strong> peaks tonight: up to about 10 an hour at its peak from a dark site; the bright moon will hide the fainter ones.</li></ul></div></div><div class="sky-item sky-coming"><div class="sky-label">Coming up</div><ul><li><strong>Thu 24 Dec</strong> Full moon.</li><li><strong>Sun 3 Jan</strong> Quadrantids meteor shower peaks (up to about 80 an hour).</li></ul></div>
+        <div class="sky-moon"><svg class="moon" viewBox="-34 -34 68 68" role="img" aria-label="97% of the moon lit"><circle r="30" class="moon-dark"/><path d="M0,-30 A30,30 0 0 1 0,30 A28.33,30 0 0 1 0,-30 Z" class="moon-lit"/></svg>
+          <div><div class="sky-label">Moon</div><strong>Full moon</strong><span>97% lit · in the east at 21:00</span></div>
+        </div><div class="sky-items"><div class="sky-item"><div class="sky-label">Sun</div><p>Sunset 17:36 · fully dark from 19:04</p></div><div class="sky-item"><div class="sky-label">Planets to see</div><ul><li><strong>Mars</strong> bright, in the east, low (12°) at 23:45</li><li><strong>Jupiter</strong> very bright, in the east, low (10°) at 22:45</li><li><strong>Saturn</strong> easy to see, in the south-west, high (49°) at 21:00</li></ul></div><div class="sky-item"><div class="sky-label">Space station</div><p>No evening passes this week; at the moment it's only visible before dawn (next: Tue 29 Dec, 06:22).</p></div><div class="sky-item"><div class="sky-label">Meteors</div><ul><li><strong>Ursids</strong> peaks tonight: up to about 10 an hour at its peak from a dark site; the bright moon will hide the fainter ones.</li></ul></div></div><div class="sky-item sky-coming"><div class="sky-label">Coming up</div><ul><li><strong>Thu 24 Dec</strong> Full moon.</li><li><strong>Sun 3 Jan</strong> Quadrantids meteor shower peaks (up to about 80 an hour).</li></ul></div>
       </div>
       <p class="sky-foot">Times are local to Amman. Away from city lights you’ll see much more.</p>
     </section>
     <section class="section picks" id="tonights-picks" data-sec="tonights-picks" data-name="Tonight’s picks">
       <div class="section-head"><h2 class="section-title">Tonight’s picks</h2><button class="hide-sec" type="button" data-sec="tonights-picks" aria-label="Hide Tonight’s picks">Hide</button></div>
       <div class="pick-grid">
-      <article class="story pick" data-k="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221">
-        <div class="thumb"><img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/eth-disproved-cr.Nash-Weerasekera-Default.webp" alt="" loading="lazy" decoding="async"></div>
+      <article class="story pick" data-k="https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness">
+        <div class="thumb"><img src="https://images.aeonmedia.co/images/ef1898ec-b0f7-4f4a-9ed4-6f8ef5d80b92/gettyimages-3431874.jpg?width=1200&amp;quality=75&amp;format=auto" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           <div class="pick-label">Long Read</div>
-          <div class="meta"><span class="source">Quanta Magazine</span><time datetime="2026-12-21T16:25:56+00:00"></time><span class="mins">14 min read</span></div>
-          <h3><a href="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/" target="_blank" rel="noopener">Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling</a></h3>
-          <p>The result, which deals with a question closely related to the famous “P versus NP” problem, has upended core assumptions about how hard computational problems really are. The post Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling first…</p>
+          <div class="meta"><span class="source">Aeon</span><time datetime="2026-12-22T11:00:00+00:00"></time><span class="mins">15 min read</span></div>
+          <h3><a href="https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness" target="_blank" rel="noopener">Mapping our dynamic minds</a></h3>
+          <p>Whole-brain modelling promises a cartography of the turbulent, efficient patterns that make emotion and thought possible - by Morten L Kringelbach &amp; Gustavo Deco Read on Aeon</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story pick no-image" data-k="https://www.thelancet.com/journals/eclinm/article/piis2589-5370(26)00688-7/fulltext">
+      <article class="story pick no-image" data-k="https://www.thelancet.com/journals/eclinm/article/piis2589-5370(26)00675-9/fulltext">
         
         <div class="text">
           <div class="pick-label">From the Journals</div>
-          <div class="meta"><span class="source">eClinicalMedicine</span><span class="badge">Open access</span><time datetime="2026-12-21T18:14:14+00:00"></time></div>
-          <h3><a href="https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(26)00688-7/fulltext?rss=yes" target="_blank" rel="noopener">PACT-21/CASSANDRA–the second randomisation: authors&#x27; reply</a></h3>
-          <p>We thank Neoptolemos and colleagues for carefully reviewing our manuscript1 and for a constructive exchange.</p>
+          <div class="meta"><span class="source">eClinicalMedicine</span><span class="badge">Open access</span><time datetime="2026-12-22T09:13:02+00:00"></time></div>
+          <h3><a href="https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(26)00675-9/fulltext?rss=yes" target="_blank" rel="noopener">Population impact and opportunity costs of introducing a finite-course functional cure for chronic hepatitis B: a global dynamic modelling study</a></h3>
+          <p>Under reference assumptions, expanding diagnosis and antiviral care averted more modelled deaths at matched budgets. Adding FC to expanded care averted further deaths with additional resources. Local application depends on calibration, eligibility, durability…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story pick" data-k="https://www.universetoday.com/articles/asteroid-bennu-delivered-the-missing-pieces-of-lifes-energy-molecule">
-        <div class="thumb"><img src="https://www.universetoday.com/article_images/ATP-on-Bennu.jpg_20261221_164723.webp" alt="" loading="lazy" decoding="async"></div>
+      <article class="story pick" data-k="https://www.universetoday.com/articles/why-parasitic-space-aliens-could-be-the-real-grinches">
+        <div class="thumb"><img src="https://www.universetoday.com/article_images/PIA17999_20261222_091239.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           <div class="pick-label">Space &amp; Stars</div>
-          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-21T16:47:34+00:00"></time><span class="mins">5 min read</span></div>
-          <h3><a href="https://www.universetoday.com/articles/asteroid-bennu-delivered-the-missing-pieces-of-lifes-energy-molecule" target="_blank" rel="noopener">Asteroid Bennu Delivered the Missing Pieces of Life’s Energy Molecule</a></h3>
-          <p>We’re still getting new news out of Bennu. After the successful return of samples from the asteroid back in September 2023, we’ve reported on a steady stream of research related to those precious 121.6 grams of material. Much of that has focused on ties to…</p>
+          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-22T09:17:00+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.universetoday.com/articles/why-parasitic-space-aliens-could-be-the-real-grinches" target="_blank" rel="noopener">Why Parasitic Space Aliens Could Be The Real Grinches</a></h3>
+          <p>Predatory space aliens could represent a particularly malevolent form of Christmas Grinch if evolutionary biology is a guide.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -491,39 +501,39 @@
     <section class="section" id="space-stars" data-sec="space-stars" data-name="Space &amp; Stars">
       <div class="section-head"><h2 class="section-title">Space &amp; Stars</h2><button class="hide-sec" type="button" data-sec="space-stars" aria-label="Hide Space &amp; Stars">Hide</button></div>
       <div class="stories">
-      <article class="story" data-k="https://phys.org/news/2026-12-future-moon-bases-ancient-pyramids.html">
-        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/future-moon-bases-coul.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://phys.org/news/2026-12-spacex-starship-blasts-flight-redo.html">
+        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/spacex-starship-launch-19.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-21T10:40:13-05:00"></time></div>
-          <h3><a href="https://phys.org/news/2026-12-future-moon-bases-ancient-pyramids.html" target="_blank" rel="noopener">Future moon bases could look like ancient pyramids</a></h3>
-          <p>Popular media depictions of future lunar habitats show pristine metallic walls—sometimes they&#x27;re even painted white, which is a great visual contrast with the blackness of space behind them. Unfortunately, despite the awesome aesthetics, these lunar habitats…</p>
+          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-22T02:23:27-05:00"></time></div>
+          <h3><a href="https://phys.org/news/2026-12-spacex-starship-blasts-flight-redo.html" target="_blank" rel="noopener">SpaceX Starship blasts off on a test flight redo, booster returns to pad this time</a></h3>
+          <p>SpaceX&#x27;s enormous Starship blasted into orbit Monday with Elon Musk closer than ever to achieving a double catch back at the launch pad for the first time.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.universetoday.com/articles/new-study-shows-that-3iatlas-is-similar-to-objects-in-the-solar-system">
-        <div class="thumb"><img src="https://www.universetoday.com/article_images/3i-atlas-hubble.jpg_20250809_085036_1_20250831_125808_20261220_194819.webp" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.universetoday.com/articles/new-study-suggests-looking-for-dark-matter-in-the-very-early-universe">
+        <div class="thumb"><img src="https://www.universetoday.com/article_images/The-Universe-Tentpole-What-was-it-like-at-the-beginning-of-the-Big-Bang_20260527_010404_20261222_003210.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-20T20:24:02+00:00"></time><span class="mins">4 min read</span></div>
-          <h3><a href="https://www.universetoday.com/articles/new-study-shows-that-3iatlas-is-similar-to-objects-in-the-solar-system" target="_blank" rel="noopener">New Study Shows that 3I/ATLAS is Similar to Objects in the Solar System</a></h3>
-          <p>A CSIC team has compared the light reflected by the comet—visible from Earth between July and November 2025—with that of one of NASA&#x27;s primitive meteorites.</p>
+          <div class="meta"><span class="source">Universe Today</span><time datetime="2026-12-22T00:33:48+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.universetoday.com/articles/new-study-suggests-looking-for-dark-matter-in-the-very-early-universe" target="_blank" rel="noopener">New Study Suggests Looking for Dark Matter in the Very Early Universe</a></h3>
+          <p>A new study led by the Shanghai Astronomical Observatory of the Chinese Academy of Sciences has established a theoretical framework that connects the properties of dark matter to early galaxy formation and to observables of cosmic reionization.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found">
-        <div class="thumb"><img src="https://i.guim.co.uk/img/media/c23b9a740d99fd3d4df4b05aa442b9092adefc72/0_741_3600_2879/master/3600.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=990d2ccf268723c2b0676432f0ff408f" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://phys.org/news/2026-12-nasa-odyssey-images-mars-cratered.html">
+        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/three-tilted-grayscale-1.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-18T19:16:22+00:00"></time><span class="mins">2 min read</span></div>
-          <h3><a href="https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found" target="_blank" rel="noopener">First-edition copy of Copernicus’s landmark 1543 book found 30 years after being stolen</a></h3>
-          <p>On the Revolutions of the Heavenly Spheres recovered in London after allegedly being smuggled from Poland in 1998 A first-edition copy of Nicolaus Copernicus’s 1543 masterpiece in which he first argued that the Earth orbits the sun and not the other way round…</p>
+          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-21T18:20:03-05:00"></time></div>
+          <h3><a href="https://phys.org/news/2026-12-nasa-odyssey-images-mars-cratered.html" target="_blank" rel="noopener">NASA Odyssey&#x27;s final images of Mars show cratered landscape</a></h3>
+          <p>For 25 years, NASA&#x27;s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup and elements of the Red Planet&#x27;s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey&#x27;s mission at Mars came to an end on Dec.…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -535,65 +545,65 @@
     <section class="section" id="medicine" data-sec="medicine" data-name="Medicine">
       <div class="section-head"><h2 class="section-title">Medicine</h2><button class="hide-sec" type="button" data-sec="medicine" aria-label="Hide Medicine">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://www.sensible-med.com/p/say-what-you-believe-how-marty-makary">
-        <div class="thumb"><img src="https://substackcdn.com/image/fetch/$s_!Vkrb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F893bfa02-b5cb-40e5-9c33-f9d147f9dcdf_1536x1024.png" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://www.sensible-med.com/p/has-americas-lead-medical-training">
+        <div class="thumb"><img src="https://substack-post-media.s3.amazonaws.com/public/images/4346087e-92da-4550-a7d0-4204316e503e_584x168.png" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Sensible Medicine</span><time datetime="2026-12-21T11:08:34+00:00"></time><span class="mins">7 min read</span></div>
-          <h3><a href="https://www.sensible-med.com/p/say-what-you-believe-how-marty-makary" target="_blank" rel="noopener">“Say What You Believe”: How Marty Makary Brought Out the Best in the FDA</a></h3>
-          <p>By Rich Danker</p>
+          <div class="meta"><span class="source">Sensible Medicine</span><time datetime="2026-12-22T10:00:42+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.sensible-med.com/p/has-americas-lead-medical-training" target="_blank" rel="noopener">Has America’s lead medical training body learned nothing from the opioid crisis?</a></h3>
+          <p>Pain treatment and addiction may be omitted from required medical education</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://medicalxpress.com/news/2026-12-brain-body.html">
-        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/brain-drawing.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/807f20449a9b5c6201188506713d74cfb9f10c69/0_0_3000_2400/master/3000.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=db2d46a5a4abff513a113ecf896bc5b7" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Medical Xpress</span><time datetime="2026-12-21T11:40:05-05:00"></time></div>
-          <h3><a href="https://medicalxpress.com/news/2026-12-brain-body.html" target="_blank" rel="noopener">How the brain uses the body to think</a></h3>
-          <p>A part of the brain traditionally associated with touch and other bodily sensations may play a role in how we think, perceive and remember, according to a new theoretical paper from City St George&#x27;s, University of London. It proposes that the brain actively…</p>
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-22T11:00:03+00:00"></time><span class="mins">5 min read</span></div>
+          <h3><a href="https://www.theguardian.com/technology/2026/dec/22/hospitals-ai-nurses-concerns" target="_blank" rel="noopener">US hospitals are pushing AI. Nurses say it makes everything worse</a></h3>
+          <p>Software that promised to streamline has delivered confusion, pressure and privacy concerns When a hospital in Fort Walton, Florida, introduced a new AI tool to set schedules for nurses, it wreaked havoc. The tool assigned nurses to cover up to 15 patients…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story no-image" data-k="https://www.science.org/content/blog-post/claude-conjectures-and-real-world-biology">
-        
+      <article class="story" data-k="https://sciencebasedmedicine.org/the-maha-amnesia-project-dr-marty-makary-and-vaping">
+        <div class="thumb"><img src="https://sciencebasedmedicine.org/wp-content/uploads/2026/12/image-6-480x372.png" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">In the Pipeline (Derek Lowe)</span><time datetime="2026-12-21T10:42:10+00:00"></time></div>
-          <h3><a href="https://www.science.org/content/blog-post/claude-conjectures-and-real-world-biology" target="_blank" rel="noopener">The Claude Conjectures and the Real World of Biology</a></h3>
-          <p>Let’s talk about Anthropic’s “Claude Conjectures”; everyone else seems to be. There are over 250 of these, and as you’ll see paging through them, the overarching theme of “Genome Gazing” is well warranted. It’s clear that Anthropic has turned their systems…</p>
+          <div class="meta"><span class="source">Science-Based Medicine</span><time datetime="2026-12-22T08:15:00+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://sciencebasedmedicine.org/the-maha-amnesia-project-dr-marty-makary-and-vaping/" target="_blank" rel="noopener">The MAHA Amnesia Project: Dr. Marty Makary and Vaping</a></h3>
+          <p>The MAHA Amnesia Project has begun, and unless we want to remain vulnerable to cranks and quacks moving forward, it&#x27;s up to all of us to resist it by the radical act of remembering. The post The MAHA Amnesia Project: Dr. Marty Makary and Vaping first appeared…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://sciencebasedmedicine.org/rfk-jr-is-definitely-coming-for-your-vaccines-part-14-the-vaccine-injury-compensation-program">
-        <div class="thumb"><img src="https://sciencebasedmedicine.org/wp-content/uploads/2025/10/RFKVaxDidntSaveUs-480x227.png" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.thetransmitter.org/vision/frontal-cortex-keeps-close-eye-on-visual-signals-in-mice">
+        <div class="thumb"><img src="https://www.thetransmitter.org/wp-content/uploads/2026/12/cropped-Cortex-visual-circuits-525.png" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Science-Based Medicine</span><time datetime="2026-12-21T08:00:00+00:00"></time><span class="mins">12 min read</span></div>
-          <h3><a href="https://sciencebasedmedicine.org/rfk-jr-is-definitely-coming-for-your-vaccines-part-14-the-vaccine-injury-compensation-program/" target="_blank" rel="noopener">RFK Jr. is definitely coming for your vaccines (part 14): The Vaccine Injury Compensation Program</a></h3>
-          <p>Robert F. Kennedy, Jr. has appointed antivaxxers to the Advisory Commission on Childhood Vaccines. Chaos will ensue in the Vaccine Injury Compensation Program. That&#x27;s the idea, to bankrupt the system and then sue vaccine manufacturers for bogus &quot;vaccine…</p>
+          <div class="meta"><span class="source">The Transmitter</span><time datetime="2026-12-22T05:00:34+00:00"></time><span class="mins">3 min read</span></div>
+          <h3><a href="https://www.thetransmitter.org/vision/frontal-cortex-keeps-close-eye-on-visual-signals-in-mice/" target="_blank" rel="noopener">Frontal cortex keeps close eye on visual signals in mice</a></h3>
+          <p>One in 10 frontal cortex neurons in mice has visual selectivity on par with neurons in the visual cortex, new research shows.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.thetransmitter.org/best-of-neuroscience-2026/anne-churchland">
-        <div class="thumb"><img src="https://www.thetransmitter.org/wp-content/uploads/2026/12/cropped-525_Churchland.png" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://retractionwatch.com/2026/12/21/npof-sweden-research-misconduct-board-chandra-prakash-prasad">
+        <div class="thumb"><img src="https://retractionwatch.com/wp-content/uploads/2026/12/npof-chandra-prakash-prasad.png" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Transmitter</span><time datetime="2026-12-21T05:00:54+00:00"></time><span class="mins">2 min read</span></div>
-          <h3><a href="https://www.thetransmitter.org/best-of-neuroscience-2026/anne-churchland/" target="_blank" rel="noopener">Anne Churchland</a></h3>
-          <p>A preprint by Mario Dipoppa and Dario Ringach and an advanced neuroscience course on Neuropixels offer inspiration.</p>
+          <div class="meta"><span class="source">Retraction Watch</span><time datetime="2026-12-21T08:00:00+00:00"></time><span class="mins">5 min read</span></div>
+          <h3><a href="https://retractionwatch.com/2026/12/21/npof-sweden-research-misconduct-board-chandra-prakash-prasad/" target="_blank" rel="noopener">Cancer researcher to appeal Swedish board’s misconduct finding as another paper comes under scrutiny</a></h3>
+          <p>Sweden’s national research misconduct board has found a former researcher at Lund University guilty of misconduct for falsifying a figure in a paper about breast cancer. The board cleared his three colleagues, including his supervisor whose research is linked…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -605,26 +615,26 @@
     <section class="section" id="from-the-journals" data-sec="from-the-journals" data-name="From the Journals">
       <div class="section-head"><h2 class="section-title">From the Journals</h2><button class="hide-sec" type="button" data-sec="from-the-journals" aria-label="Hide From the Journals">Hide</button></div>
       <div class="stories">
-      <article class="story no-image" data-k="https://www.nature.com/articles/s41591-026-04865-x">
+      <article class="story no-image" data-k="https://www.thelancet.com/journals/eclinm/article/piis2589-5370(26)00681-4/fulltext">
         
         <div class="text">
           
-          <div class="meta"><span class="source">Nature Medicine</span><span class="badge">Open access</span><time datetime="2026-12-21T00:00:00+00:00"></time><span class="mins">2 min read</span></div>
-          <h3><a href="https://www.nature.com/articles/s41591-026-04865-x" target="_blank" rel="noopener">Author Correction: Resistance to autosomal dominant Alzheimer’s disease in an APOE3 Christchurch homozygote: a case report</a></h3>
-          <p>Author Correction: Resistance to autosomal dominant Alzheimer’s disease in an APOE3 Christchurch homozygote: a case report</p>
+          <div class="meta"><span class="source">eClinicalMedicine</span><span class="badge">Open access</span><time datetime="2026-12-22T09:13:02+00:00"></time></div>
+          <h3><a href="https://www.thelancet.com/journals/eclinm/article/PIIS2589-5370(26)00681-4/fulltext?rss=yes" target="_blank" rel="noopener">Parental heart disease and risk of psychiatric disorders in offspring: a nationwide Danish register study</a></h3>
+          <p>Maternal heart disease was associated with higher hazards of psychiatric disorders across internalising, externalising, and neurodevelopmental domains in offspring, whereas associations with paternal heart disease were fewer and less consistent. These…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story no-image" data-k="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2857232">
+      <article class="story no-image" data-k="https://journals.plos.org/plosmedicine/article">
         
         <div class="text">
           
-          <div class="meta"><span class="source">JAMA Network Open</span><span class="badge">Open access</span><time datetime="2026-12-02T00:00:00+00:00"></time></div>
-          <h3><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2857232" target="_blank" rel="noopener">Long-Term Low-Dose Aspirin Adherence and Cardiovascular Risk in Patients With Coronary Heart Disease</a></h3>
-          <p>Conclusions: In this cohort study of patients with CHD receiving secondary prevention with low-dose aspirin, the increased cardiovascular risk associated with poor adherence became less pronounced with advancing age and longer treatment duration.</p>
+          <div class="meta"><span class="source">PLOS Medicine</span><span class="badge">Open access</span><time datetime="2026-12-18T14:00:00+00:00"></time><span class="mins">28 min read</span></div>
+          <h3><a href="https://journals.plos.org/plosmedicine/article?id=10.1371%2Fjournal.pmed.1005314" target="_blank" rel="noopener">The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial</a></h3>
+          <p>by Amanda J. Daley, Henrietta Graham, Yixin Wang, Sara N. Bleich, Susan A. Jebb, Christina Roberto, James Martin, Karla Hemming Background Interventions to reduce overconsumption of energy are a key strategy to decrease obesity rates. Nutrition labels in…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -649,39 +659,39 @@
     <section class="section" id="physics" data-sec="physics" data-name="Physics">
       <div class="section-head"><h2 class="section-title">Physics</h2><button class="hide-sec" type="button" data-sec="physics" aria-label="Hide Physics">Hide</button></div>
       <div class="stories">
-      <article class="story" data-k="https://phys.org/news/2026-12-scan-proton-mathematical-approach-medical.html">
-        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/can-we-scan-the-inside.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html">
+        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/mixing-two-elements-ac.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-21T11:00:01-05:00"></time></div>
-          <h3><a href="https://phys.org/news/2026-12-scan-proton-mathematical-approach-medical.html" target="_blank" rel="noopener">Can we scan the inside of a proton? A mathematical approach inspired by medical imaging</a></h3>
-          <p>The inside of a proton is a crowded place. In addition to the two up quarks and one down quark that give it its identity, it holds a restless sea of quark–antiquark pairs and the gluons that bind everything together. Physicists describe this crowd with parton…</p>
+          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-21T19:20:01-05:00"></time></div>
+          <h3><a href="https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html" target="_blank" rel="noopener">Mixing two elements activates the idle surface of an atomically thin catalyst</a></h3>
+          <p>Hydrogen is often described as a clean fuel of the future, but making it efficiently depends on catalysts that speed up the step where hydrogen ions combine into hydrogen gas. The best catalyst, platinum, is rare and expensive. A cheaper family of materials…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://phys.org/news/2026-12-revolution-exoplanet-imaging.html">
-        <div class="thumb"><img src="https://scx1.b-cdn.net/csz/news/800a/2026/a-revolution-in-exopla.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="http://link.aps.org/doi/10.1103/physics.19.178">
+        <div class="thumb"><img src="https://physics.aps.org/assets/10.1103/Physics.19.178/figure/1/thumb" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Phys.org</span><time datetime="2026-12-21T10:20:04-05:00"></time></div>
-          <h3><a href="https://phys.org/news/2026-12-revolution-exoplanet-imaging.html" target="_blank" rel="noopener">A revolution in exoplanet direct imaging</a></h3>
-          <p>More than 6,000 exoplanets—distant worlds orbiting stars other than our sun—have been detected, yet fewer than 1% have actually been directly observed. Now, direct observation of exoplanets is entering a new era with the first on-sky observations with PLACID…</p>
+          <div class="meta"><span class="source">APS Physics</span><time datetime="2026-12-21T10:00:00+00:00"></time></div>
+          <h3><a href="http://link.aps.org/doi/10.1103/Physics.19.178" target="_blank" rel="noopener">The Hidden Debt of Writing with AI</a></h3>
+          <p>Author(s): Mark Buchanan* AI can sharpen scientific writing, but outsourcing too much of the process can hinder our growth as writers—and thinkers. [Physics 19, 178] Published Mon Dec 21, 2026</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="http://link.aps.org/doi/10.1103/physics.19.s167">
-        <div class="thumb"><img src="https://physics.aps.org/assets/10.1103/Physics.19.s167/figure/1/large" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="http://link.aps.org/doi/10.1103/physics.19.180">
+        <div class="thumb"><img src="https://physics.aps.org/assets/10.1103/Physics.19.180/figure/1/thumb" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">APS Physics</span><time datetime="2026-12-17T10:00:00+00:00"></time></div>
-          <h3><a href="http://link.aps.org/doi/10.1103/Physics.19.s167" target="_blank" rel="noopener">The Heaviest Gold Nuclei Are Tightly Bound</a></h3>
-          <p>Author(s): Charles Day New mass measurements of heavy, neutron-rich nuclei uncover surprising anomalies in binding energies. [Physics 19, s167] Published Thu Dec 17, 2026</p>
+          <div class="meta"><span class="source">APS Physics</span><time datetime="2026-12-21T10:00:00+00:00"></time></div>
+          <h3><a href="http://link.aps.org/doi/10.1103/Physics.19.180" target="_blank" rel="noopener">Magnetic-Field-Free Control of Josephson Diodes</a></h3>
+          <p>Author(s): Fei Yang and Junwei Liu In carefully designed devices, geometry can control quantum interference and nonreciprocal currents in Josephson junctions. [Physics 19, 180] Published Mon Dec 21, 2026</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -693,39 +703,39 @@
     <section class="section" id="technology" data-sec="technology" data-name="Technology">
       <div class="section-head"><h2 class="section-title">Technology</h2><button class="hide-sec" type="button" data-sec="technology" aria-label="Hide Technology">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo">
-        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/afb6/live/2a17c490-fd14-11f1-adc9-23e6e114da34.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://www.theguardian.com/games/2026/dec/22/20-best-video-games-of-2026">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/303352b4f2d93de55e332b2d5df0f30d1d256129/1214_86_2417_1935/master/2417.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=4542dae62520e0ba90935046d8b10268" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-21T15:54:41+00:00"></time><span class="mins">4 min read</span></div>
-          <h3><a href="https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China vows measures against US laws to restrict AI chip exports</a></h3>
-          <p>It comes after Nvidia&#x27;s Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.</p>
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-22T10:00:49+00:00"></time><span class="mins">12 min read</span></div>
+          <h3><a href="https://www.theguardian.com/games/2026/dec/22/20-best-video-games-of-2026" target="_blank" rel="noopener">The 20 best video games of 2026</a></h3>
+          <p>Racing through a galaxy far, far away, taking a delightful daily challenge to rival Wordle … along with a couple of decade-defining releases. Our critics on the year’s best games Share your top five games of the year​ on socials with our handy template More…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://spectrum.ieee.org/chinese-memory-industry">
-        <div class="thumb"><img src="https://spectrum.ieee.org/media-library/a-decorative-glass-slab-with-two-grey-microchips-embedded-in-it.jpg?id=68908422&amp;width=980" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.bbc.co.uk/news/articles/c6y88941pj2vo">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/79de/live/99b92610-fdb2-11f1-be4f-9f71e6ccfbe5.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">IEEE Spectrum</span><time datetime="2026-12-21T15:00:02+00:00"></time><span class="mins">6 min read</span></div>
-          <h3><a href="https://spectrum.ieee.org/chinese-memory-industry" target="_blank" rel="noopener">China’s Memory-Chip Makers Will Take on the World in 2027</a></h3>
-          <p>In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone, which uses an advanced memory from Chinese memory maker CXMT. It’s the first consumer electronics device anywhere with such a memory, called LPDDR6 DRAM…</p>
+          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-22T02:55:57+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">US passes bill to ban prediction market bets on death and war</a></h3>
+          <p>Prediction platforms are facing growing scrutiny after users appeared to cash in on controversial bets.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026">
-        <div class="thumb"><img src="https://i.guim.co.uk/img/media/23d920a4028fc02e2fea4e53c2f3a2f9454215e2/557_0_2107_1686/master/2107.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=83e1738218d5dc242237398d5b9fe3cb" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://spectrum.ieee.org/career">
+        <div class="thumb"><img src="https://spectrum.ieee.org/media-library/conceptual-illustration-of-a-businesswoman-jogging-up-a-whistle-chain-thats-forming-the-shape-of-stairs.jpg?id=68975092&amp;width=980" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-21T12:46:00+00:00"></time><span class="mins">7 min read</span></div>
-          <h3><a href="https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026" target="_blank" rel="noopener">Why would I deceive you? How the techlash took over screens in 2026</a></h3>
-          <p>Artificial, The Altruists and You Can See Everything took on big tech this year, processing grim headlines and existential threats to humanity Artificial, Luca Guadagnino’s upcoming film on the rise of OpenAI, may not hit US theaters until Christmas, but the…</p>
+          <div class="meta"><span class="source">IEEE Spectrum</span><time datetime="2026-12-21T19:00:02+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://spectrum.ieee.org/career" target="_blank" rel="noopener">IEEE Virtual Career Fair Connected 11,000 Engineers With Jobs</a></h3>
+          <p>For engineering graduates and experienced professionals alike, finding the right career opportunity often depends on access to employers, professional networks, and information about international job listings. Geographical boundaries and time zones can limit…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -737,39 +747,39 @@
     <section class="section" id="long-read" data-sec="long-read" data-name="Long Read">
       <div class="section-head"><h2 class="section-title">Long Read</h2><button class="hide-sec" type="button" data-sec="long-read" aria-label="Hide Long Read">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us">
-        <div class="thumb"><img src="https://images.aeonmedia.co/images/feb1a67f-d9e0-4577-b031-ba920abf738e/essay-gettyimages-1294965815.jpg?width=1200&amp;quality=75&amp;format=auto" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://bigthink.com/starts-with-a-bang/most-pristine-galaxy-first-stars">
+        <div class="thumb"><img src="https://bigthink.com/wp-content/uploads/2026/12/GN-z11.png?quality=80&amp;w=640" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Aeon</span><time datetime="2026-12-21T11:00:00+00:00"></time><span class="mins">17 min read</span></div>
-          <h3><a href="https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us" target="_blank" rel="noopener">The hominin in the mirror</a></h3>
-          <p>Our lesser doppelganger, a liminal figure between nature and culture, the Neanderthal has always been ‘good to think with’ - by Peter Sahlins Read on Aeon</p>
+          <div class="meta"><span class="source">Big Think</span><time datetime="2026-12-22T07:00:00+00:00"></time><span class="mins">19 min read</span></div>
+          <h3><a href="https://bigthink.com/starts-with-a-bang/most-pristine-galaxy-first-stars/" target="_blank" rel="noopener">Will the most pristine galaxy finally lead us to the first stars?</a></h3>
+          <p>Out there, deep in the cosmic past, neutral atoms were created for the first time. Back before any stars had formed, the only nuclear interactions that took place occurred during the first few minutes after the Big Bang. That led to a Universe whose atomic…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://bigthink.com/starts-with-a-bang/100-new-gravitational-wave-2026">
-        <div class="thumb"><img src="https://bigthink.com/wp-content/uploads/2026/12/Eaglecover.png?quality=80&amp;w=640" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://knowablemagazine.org/content/article/living-world/2026/aquatic-insects-are-shrinking-heres-why">
+        <div class="thumb"><img src="https://knowablemagazine.org/docserver/fulltext/aquatic-insects-oxygen-500x288.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Big Think</span><time datetime="2026-12-21T07:00:00+00:00"></time><span class="mins">9 min read</span></div>
-          <h3><a href="https://bigthink.com/starts-with-a-bang/100-new-gravitational-wave-2026/" target="_blank" rel="noopener">100 new gravitational wave events to celebrate 2026’s end</a></h3>
-          <p>In the early 2000s, construction began on LIGO: the Laser Interferometer Gravitational wave Observatory. This aerial view shows the main science hub of the LIGO Livingston detector in Louisiana, with a view peering all the way down one of its 4 km long…</p>
+          <div class="meta"><span class="source">Knowable Magazine</span><time datetime="2026-12-21T00:00:21+00:00"></time></div>
+          <h3><a href="https://knowablemagazine.org/content/article/living-world/2026/aquatic-insects-are-shrinking-heres-why" target="_blank" rel="noopener">Aquatic insects are getting smaller. Here’s why.</a></h3>
+          <p>As the global climate warms, a hidden crisis is unfolding beneath the surface of our ponds, lakes and streams: Decreasing oxygen levels are forcing water-dwelling bugs to shrink</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.quantamagazine.org/why-does-nature-rhyme-20261218">
-        <div class="thumb"><img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-crSebastienFeraut-Default.webp" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214">
+        <div class="thumb"><img src="https://www.quantamagazine.org/wp-content/uploads/2026/12/M-Alquaraishi-cr.Karen-Dias-Default.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Quanta Magazine</span><time datetime="2026-12-18T14:37:27+00:00"></time><span class="mins">10 min read</span></div>
-          <h3><a href="https://www.quantamagazine.org/why-does-nature-rhyme-20261218/" target="_blank" rel="noopener">Why Does Nature Rhyme?</a></h3>
-          <p>Equations from disparate parts of physics can closely resemble one another. The reason for this spans coincidence, universal truth, and human nature. The post Why Does Nature Rhyme? first appeared on Quanta Magazine</p>
+          <div class="meta"><span class="source">Quanta Magazine</span><time datetime="2026-12-14T14:50:19+00:00"></time><span class="mins">12 min read</span></div>
+          <h3><a href="https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/" target="_blank" rel="noopener">A Protein-Folding Expert Would Like a Word With Mathematicians</a></h3>
+          <p>Mohammed AlQuraishi lived through the AI apocalypse in structural biology. He shares his thoughts on interpretability, the frontier, and what it means to do science in this new world. The post A Protein-Folding Expert Would Like a Word With Mathematicians…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -781,39 +791,39 @@
     <section class="section" id="across-the-sciences" data-sec="across-the-sciences" data-name="Across the Sciences">
       <div class="section-head"><h2 class="section-title">Across the Sciences</h2><button class="hide-sec" type="button" data-sec="across-the-sciences" aria-label="Hide Across the Sciences">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide">
-        <div class="thumb"><img src="https://i.guim.co.uk/img/media/4584889c974e334ca893e00edf04941783f9d6b5/0_0_5000_4000/master/5000.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=0c519c5f25c0ce42bc51b0683c93c769" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://www.theguardian.com/commentisfree/2026/dec/22/anthropic-biology-research-ai">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/67db80e248a2c49e927b2098f2b79d3ece876ed7/333_0_3333_2667/master/3333.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=a5da957f5a67239f02d2758406df0b02" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-21T13:00:36+00:00"></time><span class="mins">3 min read</span></div>
-          <h3><a href="https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide" target="_blank" rel="noopener">Scientists make recyclable plastic from carbon dioxide in double advance</a></h3>
-          <p>‘Truly exciting discovery’ by Japanese chemists tackles two critical environmental challenges in one go Scientists have found a way to make recyclable plastic using carbon dioxide as an ingredient, tackling two critical environmental problems in one go.…</p>
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-22T11:00:02+00:00"></time><span class="mins">4 min read</span></div>
+          <h3><a href="https://www.theguardian.com/commentisfree/2026/dec/22/anthropic-biology-research-ai" target="_blank" rel="noopener">Anthropic’s offer to fund biology research turns humans into tools of AI | Bruce Schneier and Barath Raghavan</a></h3>
+          <p>The company’s plan to seek support for its models’ conjectures undermines what scientific research is and how we benefit from it AI is coming for biology. Last week, Anthropic announced new possible breakthroughs in biology research, ones that might have been…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story no-image" data-k="https://www.science.org/content/article/move-over-oysters-nautiluses-can-make-pearls-too">
+      <article class="story" data-k="https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars">
+        <div class="thumb"><img src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/image-1-1152x648-1797870471.jpeg" alt="" loading="lazy" decoding="async"></div>
+        <div class="text">
+          
+          <div class="meta"><span class="source">Ars Technica</span><time datetime="2026-12-21T16:54:31+00:00"></time><span class="mins">5 min read</span></div>
+          <h3><a href="https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/" target="_blank" rel="noopener">We may have spotted a cluster of the Universe&#x27;s first stars</a></h3>
+          <p>The earliest stars were built with little beyond hydrogen and helium.</p>
+          <div class="story-actions">
+            <button class="save" type="button" aria-pressed="false">Save for later</button>
+            <button class="share" type="button">Share</button>
+          </div>
+        </div>
+      </article>
+      <article class="story no-image" data-k="https://www.science.org/content/article/brain-scans-predict-toddlers-likelihood-profound-autism">
         
         <div class="text">
           
           <div class="meta"><span class="source">Science</span><time datetime="2026-12-21T12:00:00+00:00"></time></div>
-          <h3><a href="https://www.science.org/content/article/move-over-oysters-nautiluses-can-make-pearls-too" target="_blank" rel="noopener">Move over, oysters: Nautiluses can make pearls, too</a></h3>
-          <p>Crime scene techniques confirm long-standing rumors that the world’s only shelled cephalopod can create pearls</p>
-          <div class="story-actions">
-            <button class="save" type="button" aria-pressed="false">Save for later</button>
-            <button class="share" type="button">Share</button>
-          </div>
-        </div>
-      </article>
-      <article class="story no-image" data-k="https://www.nature.com/articles/s41586-026-11555-8">
-        
-        <div class="text">
-          
-          <div class="meta"><span class="source">Nature</span><time datetime="2026-12-21T00:00:00+00:00"></time><span class="mins">2 min read</span></div>
-          <h3><a href="https://www.nature.com/articles/s41586-026-11555-8" target="_blank" rel="noopener">Author Correction: Persistent neuronal stress signalling underlies Angelman syndrome phenotypes</a></h3>
-          <p>Author Correction: Persistent neuronal stress signalling underlies Angelman syndrome phenotypes</p>
+          <h3><a href="https://www.science.org/content/article/brain-scans-predict-toddlers-likelihood-profound-autism" target="_blank" rel="noopener">Brain scans predict toddlers’ likelihood of ‘profound’ autism</a></h3>
+          <p>Kids at risk of severe speech and cognitive impairments can show brain differences as early as age 1</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -825,39 +835,39 @@
     <section class="section" id="nature" data-sec="nature" data-name="Nature">
       <div class="section-head"><h2 class="section-title">Nature</h2><button class="hide-sec" type="button" data-sec="nature" aria-label="Hide Nature">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://www.bbc.co.uk/news/articles/cq6228l377mdo">
-        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/30d1/live/e256b610-fd5f-11f1-bba1-1dc7aaef0ea9.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://www.theguardian.com/stage/2026/dec/22/the-animals-come-to-the-table-wanamaker-playhouse-timberlake-wertenbaker">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/ee2d16a1575d89cbc34ed8a4699f961299ad2d4a/2131_905_3498_2798/master/3498.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=2e2ac26e28c81454491b3f45b901799d" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-21T19:12:03+00:00"></time><span class="mins">3 min read</span></div>
-          <h3><a href="https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Thousands without power in northwest US as winter storm threatens Christmas travel</a></h3>
-          <p>More rain, snow, and powerful winds are on the horizon for the US this week as millions travel for Christmas.</p>
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-22T09:00:04+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.theguardian.com/stage/2026/dec/22/the-animals-come-to-the-table-wanamaker-playhouse-timberlake-wertenbaker" target="_blank" rel="noopener">What do you get if you cross a chicken, a rat and a snow leopard? A wild new play, The Animals Come to the Table</a></h3>
+          <p>Sam Wanamaker Playhouse, London Outraged creatures assemble and take a stand in Timberlake Wertenbaker’s drama exploring humanity’s hostility and vulnerability Almost 80 years after George Orwell’s pigs and fellow revolutionaries wrestled control of the farm…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.theguardian.com/environment/2026/dec/21/salmon-england-rivers-rescue-plan-endangered-fish-extinction-risk">
-        <div class="thumb"><img src="https://i.guim.co.uk/img/media/315d741906301323cb9c7e6fa4f9aeb164ab1955/497_0_4164_3333/master/4164.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8e2a865c74465bf19f8551e910247d73" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.bbc.co.uk/news/articles/cw4ggx83v9l2o">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/3d47/live/f6d3cdd0-fd46-11f1-846a-eb263a05727a.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-21T10:00:33+00:00"></time><span class="mins">3 min read</span></div>
-          <h3><a href="https://www.theguardian.com/environment/2026/dec/21/salmon-england-rivers-rescue-plan-endangered-fish-extinction-risk" target="_blank" rel="noopener">England’s rivers to get 10-year plan to save endangered salmon</a></h3>
-          <p>Pollution, poor water quality and low flows have left native species at severe risk of extinction A 10-year plan with a little less fanfare than Andy Burnham’s is to be rolled out across England’s rivers and streams in an attempt to rescue severely endangered…</p>
+          <div class="meta"><span class="source">BBC</span><time datetime="2026-12-22T06:04:16+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/news/articles/cw4ggx83v9l2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Plans to expand Atlantic rainforest on remote Highland peninsula</a></h3>
+          <p>The community-owned Knoydart Estate hopes to expand areas of its native woodland.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://news.mongabay.com/2026/12/thailands-million-rooftop-solar-push-runs-up-against-cost-and-other-constraints">
-        <div class="thumb"><img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2026/12/18113154/AP26337659966188-768x512-1.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.smithsonianmag.com/science-nature/the-top-ten-dinosaur-stories-of-2026-180990088">
+        <div class="thumb"><img src="https://th-thumbnailer.cdn-si-edu.com/PkOaxa6Gt-xcCfsvVl_n4hQB_qU=/420x240/filters:focal(500x329:501x330)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/07/1b/071b15ce-0fc9-4b25-8b4d-c7e3279cd7c8/smithmag-2026topdinostories.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Mongabay</span><time datetime="2026-12-21T05:43:08+00:00"></time><span class="mins">7 min read</span></div>
-          <h3><a href="https://news.mongabay.com/2026/12/thailands-million-rooftop-solar-push-runs-up-against-cost-and-other-constraints/" target="_blank" rel="noopener">Thailand’s million-rooftop solar push runs up against cost and other constraints</a></h3>
-          <p>BANGKOK — When Esther Chit installed solar panels at her family’s home in Mae Sot, a Thai city near the border with Myanmar, in 2022, it was nearly beyond their means. The up-front cost was hefty, she recounted. Without a subsidy, purchasing and installing…</p>
+          <div class="meta"><span class="source">Smithsonian</span><time datetime="2026-12-21T20:00:00+00:00"></time><span class="mins">8 min read</span></div>
+          <h3><a href="https://www.smithsonianmag.com/science-nature/the-top-ten-dinosaur-stories-of-2026-180990088/" target="_blank" rel="noopener">The Top Ten Dinosaur Stories of 2026</a></h3>
+          <p>This year, fossil finds revealed a horned dinosaur, a prehistoric fruit-eater and a strange, clawed hand. Meanwhile, people rallied for museums, and a skeleton fetched a record sum at auction</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -869,39 +879,39 @@
     <section class="section" id="tennis" data-sec="tennis" data-name="Tennis">
       <div class="section-head"><h2 class="section-title">Tennis</h2><button class="hide-sec" type="button" data-sec="tennis" aria-label="Hide Tennis">Hide</button></div>
       <div class="stories">
-      <article class="story lead" data-k="https://www.theguardian.com/uk-news/2026/dec/21/second-challenge-wimbledon-tennis-expansion-dismissed-court-of-appeal">
-        <div class="thumb"><img src="https://i.guim.co.uk/img/media/0034bfcbebffef58a73fa072f9fc6d3d758c191a/0_0_3248_2599/master/3248.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=aff084a91616745f3f72b66a9324014f" alt="" loading="lazy" decoding="async"></div>
+      <article class="story lead" data-k="https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/645e/live/19a0d740-fde7-11f1-aeca-836e7cd560a6.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-21T16:54:05+00:00"></time><span class="mins">4 min read</span></div>
-          <h3><a href="https://www.theguardian.com/uk-news/2026/dec/21/second-challenge-wimbledon-tennis-expansion-dismissed-court-of-appeal" target="_blank" rel="noopener">Second challenge to Wimbledon tennis site expansion dismissed by court of appeal</a></h3>
-          <p>Greater London Authority is allowing All England Tennis Club to near-triple size with Wimbledon Park development Plans to almost triple the size of the Wimbledon tennis complex are likely to continue after the court of appeal dismissed a second challenge…</p>
+          <div class="meta"><span class="source">BBC Sport</span><time datetime="2026-12-22T09:24:50+00:00"></time><span class="mins">1 min read</span></div>
+          <h3><a href="https://www.bbc.co.uk/sport/tennis/articles/ckjwwd26806xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Draper enters qualifying for Australian Open</a></h3>
+          <p>Britain&#x27;s Jack Draper enters Australian Open qualifying, having missed out on a main-draw place because of his injury struggles.</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo">
-        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/6b3a/live/400bbab0-fd44-11f1-846a-eb263a05727a.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.theguardian.com/sport/2026/dec/21/protect-college-sports-act-ncaa-athletes-rights-pay-transfers">
+        <div class="thumb"><img src="https://i.guim.co.uk/img/media/6e8e209416e25e1cafcde540b0db062dcbae6184/318_0_3180_2544/master/3180.jpg?width=700&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=0b97bbf690fac4189caad5f765a50230" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">BBC Sport</span><time datetime="2026-12-21T14:25:59+00:00"></time><span class="mins">1 min read</span></div>
-          <h3><a href="https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">US to host Billie Jean King Cup Finals from 2027</a></h3>
-          <p>The Billie Jean King Cup Finals will move to the United States from 2027 in a multi-year deal, World Tennis announces.</p>
+          <div class="meta"><span class="source">The Guardian</span><time datetime="2026-12-21T13:00:37+00:00"></time><span class="mins">10 min read</span></div>
+          <h3><a href="https://www.theguardian.com/sport/2026/dec/21/protect-college-sports-act-ncaa-athletes-rights-pay-transfers" target="_blank" rel="noopener">The Protect College Sports Act protects just about everyone except the athletes</a></h3>
+          <p>Congress has handed the NCAA sweeping protections while denying the athletes who generate billions of dollars of its wealth a meaningful say in their working conditions “The future of college athletics should be negotiated with athletes, not legislated around…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
           </div>
         </div>
       </article>
-      <article class="story" data-k="https://www.ubitennis.net/2026/12/confusion-and-speculation-intensify-over-jannik-sinners-return">
-        <div class="thumb"><img src="https://www.ubitennis.net/wp-content/uploads/2025/11/pzsinner-25atp-fin-h18-scaled-e1762983630669.jpg" alt="" loading="lazy" decoding="async"></div>
+      <article class="story" data-k="https://www.ubitennis.net/2026/12/taylor-fritz-pulls-out-of-saudis-six-kings-slam-amid-reports-of-a-second-withdrawal">
+        <div class="thumb"><img src="https://www.ubitennis.net/wp-content/uploads/2026/12/Taylor_Fritzz-2048x1365.jpeg-e1797847183701.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="text">
           
-          <div class="meta"><span class="source">Ubitennis</span><time datetime="2026-12-21T10:09:28+00:00"></time><span class="mins">2 min read</span></div>
-          <h3><a href="https://www.ubitennis.net/2026/12/confusion-and-speculation-intensify-over-jannik-sinners-return/" target="_blank" rel="noopener">Confusion And Speculation Intensify Over Jannik Sinner’s Return</a></h3>
-          <p>The uncertainty surrounding Jannik Sinner’s return to professional tennis continues, following claims by an Italian media outlet that the former world No.1 may not return to action until late in 2027. Sinner hasn’t played a competitive match since winning…</p>
+          <div class="meta"><span class="source">Ubitennis</span><time datetime="2026-12-21T10:02:09+00:00"></time><span class="mins">2 min read</span></div>
+          <h3><a href="https://www.ubitennis.net/2026/12/taylor-fritz-pulls-out-of-saudis-six-kings-slam-amid-reports-of-a-second-withdrawal/" target="_blank" rel="noopener">Taylor Fritz Pulls Out Of Saudi’s Six Kings Slam Amid Reports Of A Second Withdrawal</a></h3>
+          <p>Taylor Fritz has withdrawn from the high-paying Six Kings Slam in Saudi Arabia after suffering a setback during his off-season training. The American world No.9 was set to play in the three-day Saudi exhibition, which was scheduled for earlier this year but…</p>
           <div class="story-actions">
             <button class="save" type="button" aria-pressed="false">Save for later</button>
             <button class="share" type="button">Share</button>
@@ -915,9 +925,9 @@
 
     <footer>
       <p class="goodnight">That’s all for tonight. Sleep well.</p>
-      <nav class="previous" id="nights" aria-label="Previous nights"><span class="nights-label">Previous nights</span><span class="current" aria-current="page">Tonight</span><a href="archive/2026-12-20.html">Sun 20 Dec</a><a href="archive/2026-12-19.html">Sat 19 Dec</a><a href="archive/2026-12-18.html">Fri 18 Dec</a><a href="archive/2026-12-17.html">Thu 17 Dec</a><a href="archive/2026-12-16.html">Wed 16 Dec</a><a href="archive/2026-12-15.html">Tue 15 Dec</a></nav>
-      <p class="small">New stories every evening · <span id="built" data-built="2026-12-21T19:35:48.041059+00:00" data-live="1" data-edition="2026-12-21" data-tz="Asia/Amman"></span></p>
-      <p class="small">From APS Physics · Aeon · Ars Technica · BBC · BBC Sport · BMJ Medicine · Big Think · ESA · IEEE Spectrum · In the Pipeline (Derek Lowe) · JAMA Network Open · Knowable Magazine · Medical Xpress · Mongabay · NASA · Nature · Nature Medicine · PLOS Medicine · Phys.org · Physics World · Quanta Magazine · Retraction Watch · Science · Science-Based Medicine · Sensible Medicine · Sky Sports · Smithsonian · The Guardian · The Transmitter · Ubitennis · Undark · Universe Today · eClinicalMedicine</p>
+      <nav class="previous" id="nights" aria-label="Previous nights"><span class="nights-label">Previous nights</span><span class="current" aria-current="page">Tonight</span><a href="archive/2026-12-21.html">Mon 21 Dec</a><a href="archive/2026-12-20.html">Sun 20 Dec</a><a href="archive/2026-12-19.html">Sat 19 Dec</a><a href="archive/2026-12-18.html">Fri 18 Dec</a><a href="archive/2026-12-17.html">Thu 17 Dec</a><a href="archive/2026-12-16.html">Wed 16 Dec</a><a href="archive/2026-12-15.html">Tue 15 Dec</a></nav>
+      <p class="small">New stories every evening · <span id="built" data-built="2026-12-22T11:31:57.102179+00:00" data-live="1" data-edition="2026-12-22" data-tz="Asia/Amman"></span></p>
+      <p class="small">From APS Physics · Aeon · Ars Technica · BBC · BBC Sport · BMJ Medicine · Big Think · ESA · IEEE Spectrum · In the Pipeline (Derek Lowe) · JAMA Network Open · Knowable Magazine · Medical Xpress · Mongabay · NASA · Nature · Nature Medicine · PLOS Medicine · Phys.org · Physics World · Quanta Magazine · Retraction Watch · Science · Science News · Science-Based Medicine · Sensible Medicine · Sky Sports · Smithsonian · The Guardian · The Transmitter · Ubitennis · Undark · Universe Today · eClinicalMedicine</p>
       <p class="small"><button type="button" class="link-btn" id="welcome-again">How this page works</button></p>
     </footer>
   </div>
@@ -934,6 +944,20 @@
         <p class="big">Nothing saved yet.</p>
         <p>Tap <strong>Save for later</strong> on any story and it will wait here, through the daily updates, until you’ve read it.</p>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="search-panel" class="sheet" aria-labelledby="search-title">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="search-title">Search</h2>
+        <button type="button" class="panel-close" id="search-close" aria-label="Close search">✕</button>
+      </div>
+      <p class="panel-note">Looks through your saved and opened stories, and everything from the last two months.</p>
+      <input type="search" class="search-box" id="search-box" aria-label="Search stories" placeholder="A word from the headline or topic"
+        autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <p class="search-status" id="search-status" role="status"></p>
+      <ul class="saved-items" id="search-items"></ul>
     </div>
   </dialog>
 
@@ -1140,6 +1164,73 @@
   openBtn.onclick = openSaved;
   document.getElementById("saved-close").onclick = function () { closeSheet(panel); };
 
+  // ---- Search: saved and opened stories on this device, plus every story of the last two months ----
+  (function () {
+    var dlg = document.getElementById("search-panel"), box = document.getElementById("search-box");
+    var list = document.getElementById("search-items"), status = document.getElementById("search-status");
+    var past = null, failed = false, LIMIT = 40;
+    function plain(s) {
+      s = (s || "").toLowerCase().replace(/[’‘]/g, "'");
+      return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
+    }
+    function fetchPast() {
+      if (past) return;
+      var base = document.getElementById("built").dataset.live === "1" ? "" : "../";
+      fetch(base + "search.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (x) { past = x; failed = false; draw(); })
+        .catch(function () { failed = true; draw(); });
+    }
+    // One entry per story, however many places it is found in.
+    function everything() {
+      var by = {}, out = [];
+      function add(x, more) {
+        var e = by[x.k];
+        if (!e) { e = by[x.k] = { k: x.k, l: x.l, t: x.t, s: x.s, d: x.d || "", c: x.c || "", n: x.n || "", at: 0 }; out.push(e); }
+        Object.keys(more).forEach(function (key) { e[key] = more[key]; });
+      }
+      (past || []).forEach(function (x) { add(x, {}); });
+      load("br-opened").forEach(function (x) { add(x, { opened: true, at: x.at }); });
+      load("br-saved").forEach(function (x) { add(x, { saved: true, at: x.at }); });
+      return out;
+    }
+    function when(e) { return e.n ? new Date(e.n + "T12:00:00").getTime() : e.at; }
+    function draw() {
+      var words = plain(box.value).split(/\s+/).filter(Boolean), found;
+      list.textContent = "";
+      if (!words.length) {
+        found = everything().filter(function (e) { return e.opened; }).sort(function (a, b) { return b.at - a.at; }).slice(0, 10);
+        status.textContent = found.length ? "Recently opened" : "";
+      } else {
+        found = everything().filter(function (e) {
+          var title = plain(e.t), all = title + " " + plain(e.s + " " + e.c + " " + e.d);
+          e.top = words.every(function (w) { return title.indexOf(w) >= 0; });
+          return words.every(function (w) { return all.indexOf(w) >= 0; });
+        }).sort(function (a, b) { return (b.top - a.top) || (when(b) - when(a)); });
+        status.textContent = !found.length ? (past || failed ? "Nothing found. Try a shorter or different word." : "Searching…")
+          : found.length > LIMIT ? "Showing the first " + LIMIT + " of " + found.length
+          : found.length + (found.length === 1 ? " story" : " stories");
+      }
+      if (failed) status.textContent += (status.textContent ? " " : "") + "(Past stories couldn’t be loaded, so this is only what’s on this device.)";
+      found.slice(0, LIMIT).forEach(function (e) {
+        var li = document.createElement("li"); li.className = "saved-item";
+        var div = document.createElement("div"); div.className = "row";
+        var a = document.createElement("a");
+        a.href = e.l; a.target = "_blank"; a.rel = "noopener"; a.textContent = e.t; a.dataset.k = e.k; a.dataset.s = e.s;
+        var meta = document.createElement("span"); meta.className = "meta-line";
+        meta.textContent = [e.s, new Date(when(e)).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""),
+          e.saved ? "Saved" : e.opened ? "Opened" : ""].filter(Boolean).join(" · ");
+        div.appendChild(a); div.appendChild(meta);
+        if (e.d) { var p = document.createElement("p"); p.textContent = e.d; div.appendChild(p); }
+        li.appendChild(div); list.appendChild(li);
+      });
+    }
+    document.getElementById("search-open").onclick = function () { fetchPast(); draw(); openSheet(dlg); box.focus(); };
+    document.getElementById("search-close").onclick = function () { closeSheet(dlg); };
+    box.addEventListener("input", draw);
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") box.blur(); });  // puts the keyboard away
+  })();
+
   // ---- small toast with one action (View / Undo) ----
   var toastEl = document.getElementById("toast"), toastTimer = null;
   function toast(text, actionLabel, action) {
@@ -1180,7 +1271,8 @@
     else if (a.dataset.k) item = { k: a.dataset.k, l: a.href, t: a.dataset.t || a.textContent, s: a.dataset.s || "", at: Date.now() };
     if (!item) return;
     var opened = load("br-opened").filter(function (x) { return x.k !== item.k; });
-    store("br-opened", [item].concat(opened).slice(0, 12));
+    item.i = "";                                             // pictures aren't needed here
+    store("br-opened", [item].concat(opened).slice(0, 200));  // Search looks through these
   });
 
   // ---- Arrange sections: hide and reorder, remembered on this device ----
