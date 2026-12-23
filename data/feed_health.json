@@ -141,7 +141,7 @@
   "name": "NASA",
   "fails": 0,
   "last_ok": "2026-12-23",
-  "newest": "2026-12-22"
+  "newest": "2026-12-23"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
@@ -159,7 +159,7 @@
   "name": "Quanta Magazine",
   "fails": 0,
   "last_ok": "2026-12-23",
-  "newest": "2026-12-21"
+  "newest": "2026-12-23"
  },
  "https://www.quantamagazine.org/physics/feed/": {
   "name": "Quanta Magazine",
@@ -183,7 +183,7 @@
   "name": "Science News",
   "fails": 0,
   "last_ok": "2026-12-23",
-  "newest": "2026-12-22"
+  "newest": "2026-12-23"
  },
  "https://www.sensible-med.com/feed": {
   "name": "Sensible Medicine",
@@ -261,6 +261,6 @@
   "name": "Universe Today",
   "fails": 0,
   "last_ok": "2026-12-23",
-  "newest": "2026-12-22"
+  "newest": "2026-12-23"
  }
 }
