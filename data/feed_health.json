@@ -27,7 +27,7 @@
   "name": "Ars Technica",
   "fails": 0,
   "last_ok": "2026-12-24",
-  "newest": "2026-12-23"
+  "newest": "2026-12-24"
  },
  "https://feeds.arstechnica.com/arstechnica/technology-lab": {
   "name": "Ars Technica",
@@ -99,7 +99,7 @@
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-24",
-  "newest": "2026-12-23"
+  "newest": "2026-12-24"
  },
  "https://physicsworld.com/feed/": {
   "name": "Physics World",
