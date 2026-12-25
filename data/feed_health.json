@@ -145,14 +145,14 @@
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-24",
   "newest": "2026-12-23",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
  },
  "https://www.nature.com/nm.rss": {
   "name": "Nature Medicine",
-  "fails": 1,
+  "fails": 2,
   "last_ok": "2026-12-24",
   "newest": "2026-12-21",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
