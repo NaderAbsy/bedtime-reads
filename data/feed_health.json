@@ -93,7 +93,7 @@
   "name": "Phys.org",
   "fails": 0,
   "last_ok": "2026-12-26",
-  "newest": "2026-12-25"
+  "newest": "2026-12-26"
  },
  "https://phys.org/rss-feed/space-news/": {
   "name": "Phys.org",
@@ -145,14 +145,14 @@
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
-  "fails": 3,
+  "fails": 4,
   "last_ok": "2026-12-24",
   "newest": "2026-12-23",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
  },
  "https://www.nature.com/nm.rss": {
   "name": "Nature Medicine",
-  "fails": 3,
+  "fails": 4,
   "last_ok": "2026-12-24",
   "newest": "2026-12-21",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
@@ -245,7 +245,7 @@
   "name": "eClinicalMedicine",
   "fails": 0,
   "last_ok": "2026-12-26",
-  "newest": "2026-12-25"
+  "newest": "2026-12-26"
  },
  "https://www.thetransmitter.org/feed/": {
   "name": "The Transmitter",
