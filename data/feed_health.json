@@ -123,7 +123,7 @@
   "name": "IEEE Spectrum",
   "fails": 0,
   "last_ok": "2026-12-27",
-  "newest": "2026-12-24"
+  "newest": "2026-12-26"
  },
  "https://undark.org/feed/": {
   "name": "Undark",
@@ -145,14 +145,14 @@
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
-  "fails": 5,
+  "fails": 6,
   "last_ok": "2026-12-24",
   "newest": "2026-12-23",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
  },
  "https://www.nature.com/nm.rss": {
   "name": "Nature Medicine",
-  "fails": 5,
+  "fails": 6,
   "last_ok": "2026-12-24",
   "newest": "2026-12-21",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
