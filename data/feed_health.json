@@ -145,14 +145,14 @@
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
-  "fails": 7,
+  "fails": 8,
   "last_ok": "2026-12-24",
   "newest": "2026-12-23",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
  },
  "https://www.nature.com/nm.rss": {
   "name": "Nature Medicine",
-  "fails": 7,
+  "fails": 8,
   "last_ok": "2026-12-24",
   "newest": "2026-12-21",
   "last_error": "HTTPError: HTTP Error 503: Backend is unhealthy"
@@ -179,7 +179,7 @@
   "name": "Science",
   "fails": 0,
   "last_ok": "2026-12-28",
-  "newest": "2026-12-23"
+  "newest": "2026-12-28"
  },
  "https://www.sciencenews.org/topic/animals/feed": {
   "name": "Science News",
@@ -255,10 +255,9 @@
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
-  "fails": 1,
-  "last_ok": "2026-12-27",
-  "newest": "2026-12-27",
-  "last_error": "URLError: <urlopen error timed out>"
+  "fails": 0,
+  "last_ok": "2026-12-28",
+  "newest": "2026-12-28"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
