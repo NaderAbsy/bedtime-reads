@@ -141,7 +141,7 @@
   "name": "NASA",
   "fails": 0,
   "last_ok": "2026-12-30",
-  "newest": "2026-12-29"
+  "newest": "2026-12-30"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
@@ -225,7 +225,7 @@
   "name": "The Guardian",
   "fails": 0,
   "last_ok": "2026-12-30",
-  "newest": "2026-12-29"
+  "newest": "2026-12-30"
  },
  "https://www.theguardian.com/sport/tennis/rss": {
   "name": "The Guardian",
@@ -243,7 +243,7 @@
   "name": "eClinicalMedicine",
   "fails": 0,
   "last_ok": "2026-12-30",
-  "newest": "2026-12-29"
+  "newest": "2026-12-30"
  },
  "https://www.thetransmitter.org/feed/": {
   "name": "The Transmitter",
@@ -253,9 +253,10 @@
  },
  "https://www.ubitennis.net/feed/": {
   "name": "Ubitennis",
-  "fails": 0,
+  "fails": 1,
   "last_ok": "2026-12-30",
-  "newest": "2026-12-30"
+  "newest": "2026-12-30",
+  "last_error": "URLError: <urlopen error timed out>"
  },
  "https://www.universetoday.com/feed/": {
   "name": "Universe Today",
