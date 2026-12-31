@@ -117,7 +117,7 @@
   "name": "Science-Based Medicine",
   "fails": 0,
   "last_ok": "2026-12-31",
-  "newest": "2026-12-30"
+  "newest": "2026-12-31"
  },
  "https://spectrum.ieee.org/feeds/feed.rss": {
   "name": "IEEE Spectrum",
@@ -141,7 +141,7 @@
   "name": "NASA",
   "fails": 0,
   "last_ok": "2026-12-31",
-  "newest": "2026-12-30"
+  "newest": "2026-12-31"
  },
  "https://www.nature.com/nature.rss": {
   "name": "Nature",
